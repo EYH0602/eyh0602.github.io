@@ -1,333 +1,27 @@
-
-
-<!DOCTYPE html>
-<html lang="en" data-default-color-scheme=auto>
-
-
-
-<head>
-  <meta charset="UTF-8">
-  <link rel="apple-touch-icon" sizes="76x76" href="/null">
-  <link rel="icon" href="/images/favicon.ico">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  
-  <meta name="theme-color" content="#2f4154">
-  <meta name="description" content="writing about interesting things.">
-  <meta name="author" content="Boqi Zhao">
-  <meta name="keywords" content="">
-  <meta name="description" content="ResVote: A Scalable and Secure Online Voting System Built on ResilientDB  Our Motivation Traditional voting systems, such as in-person voting and mail-in ballots, are often slow, prone to errors, and">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Resilient Vote">
-<meta property="og:url" content="https://eyh0602.github.io/2024/12/08/ResVoteTUI/index.html">
-<meta property="og:site_name" content="EYH Site">
-<meta property="og:description" content="ResVote: A Scalable and Secure Online Voting System Built on ResilientDB  Our Motivation Traditional voting systems, such as in-person voting and mail-in ballots, are often slow, prone to errors, and">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/ResVote.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/ResVote_React.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/candidate_distribution.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/age_attribute_distribution.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/gender_attribute_distribution.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/region_attribute_distribution.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/race_attribute_distribution.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/education_attribute_distribution.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/age_grouped_bar_chart.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/gender_grouped_bar_chart.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/region_grouped_bar_chart.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/race_grouped_bar_chart.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/education_grouped_bar_chart.png">
-<meta property="og:image" content="https://eyh0602.github.io/images/ResVote/time_series.png">
-<meta property="article:published_time" content="2024-12-08T08:00:00.000Z">
-<meta property="article:modified_time" content="2026-04-02T21:40:03.224Z">
-<meta property="article:author" content="Yifeng He">
-<meta property="article:tag" content="Computer Science">
-<meta property="article:tag" content="Distributed Systems">
-<meta property="article:tag" content="Database">
-<meta property="article:tag" content="Security">
-<meta property="article:tag" content="ResilientDB">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://eyh0602.github.io/images/ResVote/ResVote.png">
-  
-  <title>Resilient Vote - EYH Site</title>
-
-  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" />
-
-
-  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4.0.0/github-markdown.min.css" />
-  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
-
-  
-    
-    
-      
-      <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@10.4.0/styles/tomorrow-night-eighties.min.css" />
-    
-  
-
-  
-    <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
-  
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_ba1fz6golrf.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-<!-- 自定义样式保持在最底部 -->
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    var CONFIG = {"hostname":"eyh0602.github.io","root":"/","version":"1.8.12","typing":{"enable":true,"typeSpeed":100,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":"§"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":true,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/local-search.xml"};
-  </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 5.4.2"></head>
-
-
-<body>
-  <header style="height: 70vh;">
-    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>Yifeng&#39;s Site</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/">
-                <i class="iconfont icon-home-fill"></i>
-                Home
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/">
-                <i class="iconfont icon-archive-fill"></i>
-                Archives
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/">
-                <i class="iconfont icon-category-fill"></i>
-                Categories
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/">
-                <i class="iconfont icon-tags-fill"></i>
-                Tags
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/">
-                <i class="iconfont icon-user-fill"></i>
-                About
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
-                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <i class="iconfont icon-link-fill"></i>
-                Links
-              </a>
-              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                
-                  
-                  
-                  
-                  <a class="dropdown-item" target="_blank" rel="noopener" href="https://canvas.ucdavis.edu/">
-                    
-                    UC Davis Canvas
-                  </a>
-                
-                  
-                  
-                  
-                  <a class="dropdown-item" target="_blank" rel="noopener" href="https://catalog.ucdavis.edu/departments-programs-degrees/mathematics/applied-mathematics-bs/#informationtext">
-                    
-                    UC Davis Applied Math
-                  </a>
-                
-                  
-                  
-                  
-                  <a class="dropdown-item" target="_blank" rel="noopener" href="https://catalog.ucdavis.edu/departments-programs-degrees/computer-science-engineering/computer-science-bs/">
-                    
-                    UC Davis Computer Science
-                  </a>
-                
-              </div>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
-            </a>
-          </li>
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
-                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</nav>
-
-    <div class="banner" id="banner" parallax=true
-         style="background: url('/images/cows_in_davis.jpg') no-repeat center center;
-           background-size: cover;">
-      <div class="full-bg-img">
-        <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-          <div class="page-header text-center fade-in-up">
-            <span class="h2" id="subtitle" title="Resilient Vote">
-              
-            </span>
-
-            
-              <div class="mt-3">
-  
-    <span class="post-meta mr-2">
-      <i class="iconfont icon-author" aria-hidden="true"></i>
-      Boqi Zhao
-    </span>
-  
-  
-    <span class="post-meta">
-      <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-      <time datetime="2024-12-08 00:00" pubdate>
-        December 8, 2024 am
-      </time>
-    </span>
-  
-</div>
-
-<div class="mt-1">
-  
-    <span class="post-meta mr-2">
-      <i class="iconfont icon-chart"></i>
-      11k words
-    </span>
-  
-
-  
-    <span class="post-meta mr-2">
-      <i class="iconfont icon-clock-fill"></i>
-      
-      
-      33 minute
-    </span>
-  
-
-  
-  
-    
-      <!-- 不蒜子统计文章PV -->
-      <span id="busuanzi_container_page_pv" style="display: none">
-        <i class="iconfont icon-eye" aria-hidden="true"></i>
-        <span id="busuanzi_value_page_pv"></span> times
-      </span>
-    
-  
-</div>
-
-            
-          </div>
-
-          
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    
-      
-
-<div class="container-fluid nopadding-x">
-  <div class="row nomargin-x">
-    <div class="d-none d-lg-block col-lg-2"></div>
-    <div class="col-lg-8 nopadding-x-md">
-      <div class="container nopadding-x-md" id="board-ctn">
-        <div class="py-5" id="board">
-          <article class="post-content mx-auto">
-            <!-- SEO header -->
-            <h1 style="display: none">Resilient Vote</h1>
-            
-              <p class="note note-info">
-                
-                  Last update: April 2, 2026 pm
-                
-              </p>
-            
-            <div class="markdown-body">
-              <h1 id="ResVote-A-Scalable-and-Secure-Online-Voting-System-Built-on-ResilientDB"><a href="#ResVote-A-Scalable-and-Secure-Online-Voting-System-Built-on-ResilientDB" class="headerlink" title="ResVote: A Scalable and Secure Online Voting System Built on ResilientDB"></a>ResVote: A Scalable and Secure Online Voting System Built on ResilientDB</h1><iframe width="560" height="315" src="https://www.youtube.com/embed/aHThfkBDVPg?si=L9O4tg5dqE4qONS_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<h2 id="Our-Motivation"><a href="#Our-Motivation" class="headerlink" title="Our Motivation"></a>Our Motivation</h2><ul>
-<li><p>Traditional voting systems, such as in-person voting and mail-in ballots, are often slow, prone to errors, and vulnerable to fraud. These methods are labor-intensive and struggle to handle large-scale elections efficiently.</p>
+<!DOCTYPE html><html lang="en" data-section="blog"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Resilient Vote</title><meta name="description" content="Yifeng He, Ph.D. candidate at UC Davis: research, writing and tasting notes."><link rel="canonical" href="https://yfhe.net/2024/12/08/ResVoteTUI/"><link rel="icon" href="/images/favicon.ico"><meta name="astro-view-transitions-enabled" content="true"> <meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DgYMRKWT.js"></script><script>
+      // Runs before paint, and again on each page swap, so saved choices never flicker.
+      (() => {
+        const apply = (root) => {
+          root.toggleAttribute('data-pinned', localStorage.getItem('sidebar-pinned') === 'true');
+          root.dataset.theme = localStorage.getItem('theme') ?? 'light';
+        };
+        apply(document.documentElement);
+        document.addEventListener('astro:before-swap', (event) => apply(event.newDocument.documentElement));
+      })();
+    </script><link rel="stylesheet" href="/_astro/_..Cp-YI5mj.css"><link rel="stylesheet" href="/_astro/Base.BqWRf2J7.css"><script type="module" src="/_astro/page.CFYkGvk_.js"></script></head> <body> <a class="skip" href="#main">Skip to content</a> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z1JPPtH" prefix="r1" component-url="/_astro/Sidebar.BQwnrLHK.js" component-export="default" renderer-url="/_astro/client.CYAVYLif.js" props="{&quot;path&quot;:[0,&quot;/2024/12/08/ResVoteTUI/&quot;],&quot;avatar&quot;:[0,&quot;/_astro/avatar.CxogrEXX.jpg&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;Sidebar&quot;,&quot;value&quot;:true}" await-children><link rel="preload" as="image" href="/_astro/avatar.CxogrEXX.jpg"/><header class="side" data-open="false"><a class="side-me" href="/"><img src="/_astro/avatar.CxogrEXX.jpg" alt="" width="320" height="320"/><span class="side-label"><b lang="zh">贺一峰</b><i>Yifeng He</i></span></a><nav aria-label="Site"><a href="/"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M229.19,213c-15.81-27.32-40.63-46.49-69.47-54.62a70,70,0,1,0-63.44,0C67.44,166.5,42.62,185.67,26.81,213a6,6,0,1,0,10.38,6C56.4,185.81,90.34,166,128,166s71.6,19.81,90.81,53a6,6,0,1,0,10.38-6ZM70,96a58,58,0,1,1,58,58A58.07,58.07,0,0,1,70,96Z"></path></svg></span><span class="side-label">About</span></a><a href="/research/"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M220,200.8,158,97.48V38h10a6,6,0,0,0,0-12H88a6,6,0,0,0,0,12H98V97.48L36,200.8A14,14,0,0,0,48,222H208a14,14,0,0,0,12-21.2ZM109.15,102.23a6,6,0,0,0,.85-3.09V38h36V99.14a6,6,0,0,0,.85,3.09l39.65,66.08c-12.41,3.16-30.86,3-55.79-9.66-16.94-8.58-33-12.8-47.83-12.64ZM209.72,209a2,2,0,0,1-1.74,1H48a2,2,0,0,1-1.71-3l29-48.41c14.89-2.08,31.68,1.55,49.94,10.79C144,178.8,159.67,182,172.42,182A67.89,67.89,0,0,0,192.89,179l16.8,28A2,2,0,0,1,209.72,209Z"></path></svg></span><span class="side-label">Research</span></a><a href="/blog/" aria-current="page"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M232,56V200H160a32,32,0,0,0-32,32V88a32,32,0,0,1,32-32Z" opacity="0.2"></path><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z"></path></svg></span><span class="side-label">Blog</span></a><a href="/tasting/"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M203.41,104.23,181.64,30.3a6,6,0,0,0-5.75-4.3H80.11a6,6,0,0,0-5.75,4.3L52.59,104.23a61.48,61.48,0,0,0,16.87,62.65A85.35,85.35,0,0,0,122,189.77V234H88a6,6,0,1,0,0,12h80a6,6,0,1,0,0-12H134V189.77a85.38,85.38,0,0,0,52.54-22.89A61.48,61.48,0,0,0,203.41,104.23ZM84.6,38h86.8l20.51,69.63c.26.9.5,1.8.71,2.7-22.54,9.07-48.17-.73-61.91-7.68C104.1,89.17,83.48,88.34,68.83,91.52Zm93.75,120.11a73.67,73.67,0,0,1-100.7,0,49.53,49.53,0,0,1-13.56-50.48l.74-2.51c12.34-4.46,32.26-6.05,60.46,8.23,11,5.55,28.65,12.64,47.52,12.64A65.56,65.56,0,0,0,194,122.62,49.22,49.22,0,0,1,178.35,158.11Z"></path></svg></span><span class="side-label">Tasting</span></a></nav><ul><li><a href="/about/yfhe-cv.pdf"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M212.24,83.76l-56-56A6,6,0,0,0,152,26H56A14,14,0,0,0,42,40V216a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V88A6,6,0,0,0,212.24,83.76ZM158,46.48,193.52,82H158ZM200,218H56a2,2,0,0,1-2-2V40a2,2,0,0,1,2-2h90V88a6,6,0,0,0,6,6h50V216A2,2,0,0,1,200,218Zm-34-82a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,136Zm0,32a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,168Z"></path></svg></span><span class="side-label">CV</span></a></li><li><a href="https://scholar.google.com/citations?user=zNLAMg0AAAAJ&amp;hl=en"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M250.82,90.71l-120-64a5.94,5.94,0,0,0-5.64,0l-120,64a6,6,0,0,0,0,10.58L34,116.67v49.62a14,14,0,0,0,3.55,9.32C50.42,189.94,79.29,214,128,214a127.21,127.21,0,0,0,50-9.73V240a6,6,0,0,0,12,0V198.35a113.18,113.18,0,0,0,28.45-22.75,13.91,13.91,0,0,0,3.55-9.31V116.67l28.82-15.38a6,6,0,0,0,0-10.58ZM128,202c-44,0-70-21.56-81.52-34.41a2,2,0,0,1-.48-1.3V123.07l79.18,42.22a6,6,0,0,0,5.64,0L178,140.13v51C165,197.35,148.45,202,128,202Zm82-35.71a2,2,0,0,1-.48,1.3A100.25,100.25,0,0,1,190,184.3V133.73l20-10.66Zm-22.15-45a6.27,6.27,0,0,0-1-.71l-56-29.86a6,6,0,0,0-5.64,10.58L175.25,128,128,153.2,20.75,96,128,38.8,235.25,96Z"></path></svg></span><span class="side-label">Google Scholar</span></a></li><li><a href="https://github.com/EYH0602"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M206.13,75.92A57.79,57.79,0,0,0,201.2,29a6,6,0,0,0-5.2-3,57.77,57.77,0,0,0-47,24H123A57.77,57.77,0,0,0,76,26a6,6,0,0,0-5.2,3,57.79,57.79,0,0,0-4.93,46.92A55.88,55.88,0,0,0,58,104v8a54.06,54.06,0,0,0,50.45,53.87A37.85,37.85,0,0,0,98,192v10H72a26,26,0,0,1-26-26A38,38,0,0,0,8,138a6,6,0,0,0,0,12,26,26,0,0,1,26,26,38,38,0,0,0,38,38H98v18a6,6,0,0,0,12,0V192a26,26,0,0,1,52,0v40a6,6,0,0,0,12,0V192a37.85,37.85,0,0,0-10.45-26.13A54.06,54.06,0,0,0,214,112v-8A55.88,55.88,0,0,0,206.13,75.92ZM202,112a42,42,0,0,1-42,42H112a42,42,0,0,1-42-42v-8a43.86,43.86,0,0,1,7.3-23.69,6,6,0,0,0,.81-5.76,45.85,45.85,0,0,1,1.43-36.42,45.85,45.85,0,0,1,35.23,21.1A6,6,0,0,0,119.83,62h32.34a6,6,0,0,0,5.06-2.76,45.83,45.83,0,0,1,35.23-21.11,45.85,45.85,0,0,1,1.43,36.42,6,6,0,0,0,.79,5.74A43.78,43.78,0,0,1,202,104Z"></path></svg></span><span class="side-label">GitHub</span></a></li><li><a href="https://www.instagram.com/yfhe0602/"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M128,82a46,46,0,1,0,46,46A46.06,46.06,0,0,0,128,82Zm0,80a34,34,0,1,1,34-34A34,34,0,0,1,128,162ZM176,26H80A54.06,54.06,0,0,0,26,80v96a54.06,54.06,0,0,0,54,54h96a54.06,54.06,0,0,0,54-54V80A54.06,54.06,0,0,0,176,26Zm42,150a42,42,0,0,1-42,42H80a42,42,0,0,1-42-42V80A42,42,0,0,1,80,38h96a42,42,0,0,1,42,42ZM190,76a10,10,0,1,1-10-10A10,10,0,0,1,190,76Z"></path></svg></span><span class="side-label">Instagram</span></a></li><li><span class="side-mail"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M224,50H32a6,6,0,0,0-6,6V192a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A6,6,0,0,0,224,50ZM208.58,62,128,135.86,47.42,62ZM216,194H40a2,2,0,0,1-2-2V69.64l86,78.78a6,6,0,0,0,8.1,0L218,69.64V192A2,2,0,0,1,216,194Z"></path></svg></span><span class="side-label">yfhe.cs at gmail</span></span></li></ul><button class="side-control" type="button"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M232.13,143.64a6,6,0,0,0-6-1.49A90.07,90.07,0,0,1,113.86,29.85a6,6,0,0,0-7.49-7.48A102.88,102.88,0,0,0,54.48,58.68,102,102,0,0,0,197.32,201.52a102.88,102.88,0,0,0,36.31-51.89A6,6,0,0,0,232.13,143.64Zm-42,48.29a90,90,0,0,1-126-126A90.9,90.9,0,0,1,99.65,37.66,102.06,102.06,0,0,0,218.34,156.35,90.9,90.9,0,0,1,190.1,191.93Z"></path></svg></span><span class="side-label">Dark<!-- --> mode</span></button><button class="side-control side-pin" type="button" aria-pressed="false"><span class="side-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42ZM38,200V56a2,2,0,0,1,2-2H82V202H40A2,2,0,0,1,38,200Zm180,0a2,2,0,0,1-2,2H94V54H216a2,2,0,0,1,2,2Z"></path></svg></span><span class="side-label">Keep open</span></button></header><!--astro:end--></astro-island> <main id="main"> <article class="article"> <h1>Resilient Vote</h1> <p class="meta"><time datetime="2024-12-08">December 8, 2024</time>, Science, by Boqi Zhao</p> <h1 id="ResVote-A-Scalable-and-Secure-Online-Voting-System-Built-on-ResilientDB">ResVote: A Scalable and Secure Online Voting System Built on ResilientDB</h1>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/aHThfkBDVPg?si=L9O4tg5dqE4qONS_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<h2 id="Our-Motivation">Our Motivation</h2>
+<ul>
+<li>
+<p>Traditional voting systems, such as in-person voting and mail-in ballots, are often slow, prone to errors, and vulnerable to fraud. These methods are labor-intensive and struggle to handle large-scale elections efficiently.</p>
 </li>
-<li><p>Resilient Vote leverages ResilientDB to create a secure, scalable online voting platform. The system guarantees confidentiality, integrity, and transparency, ensuring that elections are both reliable and tamper-proof.</p>
+<li>
+<p>Resilient Vote leverages ResilientDB to create a secure, scalable online voting platform. The system guarantees confidentiality, integrity, and transparency, ensuring that elections are both reliable and tamper-proof.</p>
 </li>
 </ul>
-<h2 id="Our-Goals"><a href="#Our-Goals" class="headerlink" title="Our Goals"></a>Our Goals</h2><h2 id="Project-Goals-and-Objectives"><a href="#Project-Goals-and-Objectives" class="headerlink" title="Project Goals and Objectives"></a>Project Goals and Objectives</h2><p>The primary goal of <strong>Resilient Vote</strong> is to develop a secure and scalable voting system that addresses the limitations of traditional voting methods. By using <strong>ResilientDB</strong> as the underlying database, we aim to create a system that is not only reliable but also capable of handling large-scale elections efficiently.</p>
+<h2 id="Our-Goals">Our Goals</h2>
+<h2 id="Project-Goals-and-Objectives">Project Goals and Objectives</h2>
+<p>The primary goal of <strong>Resilient Vote</strong> is to develop a secure and scalable voting system that addresses the limitations of traditional voting methods. By using <strong>ResilientDB</strong> as the underlying database, we aim to create a system that is not only reliable but also capable of handling large-scale elections efficiently.</p>
 <p>Key objectives of our project include:</p>
 <ul>
 <li><strong>Scalability</strong>: Build a platform that can handle a high volume of voters and election data without compromising performance.</li>
@@ -336,77 +30,103 @@
 <li><strong>Automation</strong>: Eliminate the need for manual vote counting by automating the vote tallying process, reducing errors and human intervention.</li>
 <li><strong>Ease of Use</strong>: Develop a user-friendly web interface that makes the voting process seamless for voters, administrators, and election officials.</li>
 </ul>
-<h2 id="Technical-Approach"><a href="#Technical-Approach" class="headerlink" title="Technical Approach"></a>Technical Approach</h2><p>To build <strong>Resilient Vote</strong>, we designed a secure, scalable, and user-friendly system by leveraging modern technologies and distributed database solutions. Our approach integrates a web-based front end, a robust back-end API, and a fault-tolerant database system powered by <strong>ResilientDB</strong>.</p>
-<p><img src="/images/ResVote/ResVote.png" srcset="/img/loading.gif" lazyload alt="Resilient Vote"></p>
-<h3 id="System-Architecture"><a href="#System-Architecture" class="headerlink" title="System Architecture"></a>System Architecture</h3><p>The system is divided into three main components:</p>
+<h2 id="Technical-Approach">Technical Approach</h2>
+<p>To build <strong>Resilient Vote</strong>, we designed a secure, scalable, and user-friendly system by leveraging modern technologies and distributed database solutions. Our approach integrates a web-based front end, a robust back-end API, and a fault-tolerant database system powered by <strong>ResilientDB</strong>.</p>
+<p><img src="/images/ResVote/ResVote.png" alt="Resilient Vote"></p>
+<h3 id="System-Architecture">System Architecture</h3>
+<p>The system is divided into three main components:</p>
 <ol>
-<li><strong>Front-End (React &amp; XML-RPC)</strong>:<ul>
+<li>
+<p><strong>Front-End (React &amp; XML-RPC)</strong>:</p>
+<ul>
 <li>The user interface is built using <strong>React</strong>, ensuring a responsive and interactive experience for voters, administrators, and general users.</li>
 <li>For communication between the front end and the back end, we use <strong>XML-RPC</strong> (Extensible Markup Language Remote Procedure Call). XML-RPC allows the front-end React application to interact with the back-end services securely and efficiently. By using this protocol, the system can send method calls to the server and receive responses, ensuring smooth data exchange and integration between the user interface and the database.</li>
 <li>This approach provides a lightweight solution for data transmission, making it easy to implement in a distributed environment while maintaining high security and reliability.
-<img src="/images/ResVote/ResVote_React.png" srcset="/img/loading.gif" lazyload alt="ResVote React Frontend"></li>
+<img src="/images/ResVote/ResVote_React.png" alt="ResVote React Frontend"></li>
 </ul>
 </li>
-</ol>
-<ol start="2">
-<li><p><strong>Back-End (ResilientDB Crow Service &amp; ORM)</strong>:</p>
+<li>
+<p><strong>Back-End (ResilientDB Crow Service &amp; ORM)</strong>:</p>
 <ul>
 <li>The back-end uses <strong>ResilientDB Crow Service</strong> and <strong>ResilientDB ORM</strong> to interact with the database. The <strong>Crow Service</strong> ensures that the system is fault-tolerant and highly available, with data securely stored and accessible across distributed nodes.</li>
 <li>The <strong>ResilientDB ORM</strong> simplifies the database interactions by abstracting CRUD operations into Python-friendly methods, reducing boilerplate code and making it easier to manage votes and election data efficiently.</li>
 </ul>
 </li>
-<li><p><strong>Database (ResilientDB &amp; MongoDB)</strong>:</p>
+<li>
+<p><strong>Database (ResilientDB &amp; MongoDB)</strong>:</p>
 <ul>
 <li><strong>ResilientDB</strong> serves as the primary database, providing a distributed, fault-tolerant system to store and manage votes securely. Key features of ResilientDB, such as <strong>parallel processing</strong>, <strong>system crash resilience</strong>, and robust <strong>security</strong>, ensure data integrity and high availability, making it the perfect solution for a scalable voting system.</li>
 <li><strong>MongoDB</strong> is used as a caching layer for the transactions. It stores temporary data related to votes and election activities, helping to reduce latency and improve system performance by offloading frequent read and write operations from ResilientDB. MongoDB serves as a fast, scalable cache to ensure that the system can handle high volumes of requests during peak voting periods.</li>
 </ul>
 </li>
-</ol>
-<ol start="4">
-<li><strong>Randomized Vote Generator based-on Property-based Testing</strong>:<ul>
+<li>
+<p><strong>Randomized Vote Generator based-on Property-based Testing</strong>:</p>
+<ul>
 <li>To ensure the reliability and robustness of the voting system, we use the <strong>Hypothesis</strong> library, a property-based testing tool for simulating election events. With <strong>Hypothesis</strong>, we generate random election scenarios, including creating voters, elections, and votes. This enables us to test the system under various conditions and verify that it behaves as expected.</li>
 <li>By stress-testing the system with large-scale, simulated data, <strong>Hypothesis</strong> helps identify edge cases and potential issues, ensuring that <strong>Resilient Vote</strong> performs accurately and securely under diverse scenarios.</li>
 </ul>
 </li>
 </ol>
-<h2 id="Deployment-Tutorial-From-Scratch"><a href="#Deployment-Tutorial-From-Scratch" class="headerlink" title="Deployment Tutorial From Scratch"></a>Deployment Tutorial From Scratch</h2><p>In order to provide more complete examples for beginners who are interested in participating in distributed database projects, we have improved the project documentation to deliver a project guide from scratch.</p>
-<h3 id="Python"><a href="#Python" class="headerlink" title="Python"></a>Python</h3><p>We recommend using <code>conda</code> to manage python environment.</p>
-<figure class="highlight sh"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs sh">conda create -n <span class="hljs-string">&quot;resdb&quot;</span> python=3.10.0 ipython<br>conda activate resdb<br>pip install -r requirements.txt<br></code></pre></div></td></tr></table></figure>
-
-<h3 id="Get-ResilientDB-Dependencies"><a href="#Get-ResilientDB-Dependencies" class="headerlink" title="Get ResilientDB Dependencies"></a>Get ResilientDB Dependencies</h3><p>To save some time, we also provide a docker image that has all the dependencies installed.</p>
-<figure class="highlight sh"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs sh">docker pull yfhecs/rsdb<br>docker run -d -p 18000:18000 --name resdb yfhecs/rsdb<br></code></pre></div></td></tr></table></figure>
+<h2 id="Deployment-Tutorial-From-Scratch">Deployment Tutorial From Scratch</h2>
+<p>In order to provide more complete examples for beginners who are interested in participating in distributed database projects, we have improved the project documentation to deliver a project guide from scratch.</p>
+<h3 id="Python">Python</h3>
+<p>We recommend using <code>conda</code> to manage python environment.</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:light-dark(#ffffff, #121212);--shiki-light-bg:#ffffff;--shiki-dark-bg:#121212;color:light-dark(#393a34, #dbd7caee);--shiki-light:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">conda</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> create</span><span style="color:light-dark(#A65E2B, #C99076);--shiki-light:#A65E2B;--shiki-dark:#C99076"> -n</span><span style="color:light-dark(#B5695977, #C98A7D77);--shiki-light:#B5695977;--shiki-dark:#C98A7D77"> "</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D">resdb</span><span style="color:light-dark(#B5695977, #C98A7D77);--shiki-light:#B5695977;--shiki-dark:#C98A7D77">"</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> python=</span><span style="color:light-dark(#2F798A, #4C9A91);--shiki-light:#2F798A;--shiki-dark:#4C9A91">3.10.0</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> ipython</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">conda</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> activate</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> resdb</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">pip</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> install</span><span style="color:light-dark(#A65E2B, #C99076);--shiki-light:#A65E2B;--shiki-dark:#C99076"> -r</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> requirements.txt</span></span></code></pre>
+<h3 id="Get-ResilientDB-Dependencies">Get ResilientDB Dependencies</h3>
+<p>To save some time, we also provide a docker image that has all the dependencies installed.</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:light-dark(#ffffff, #121212);--shiki-light-bg:#ffffff;--shiki-dark-bg:#121212;color:light-dark(#393a34, #dbd7caee);--shiki-light:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">docker</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> pull</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> yfhecs/rsdb</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">docker</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> run</span><span style="color:light-dark(#A65E2B, #C99076);--shiki-light:#A65E2B;--shiki-dark:#C99076"> -d</span><span style="color:light-dark(#A65E2B, #C99076);--shiki-light:#A65E2B;--shiki-dark:#C99076"> -p</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> 18000:18000</span><span style="color:light-dark(#A65E2B, #C99076);--shiki-light:#A65E2B;--shiki-dark:#C99076"> --name</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> resdb</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> yfhecs/rsdb</span></span></code></pre>
 <p>If you choose to use docker, you can skip the following steps.
 Please wait a few minutes for the docker container to start.
 You can check if it is ready by the follow command:</p>
-<figure class="highlight sh"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs sh">❯ curl -X POST -d <span class="hljs-string">&#x27;&#123;&quot;id&quot;:&quot;key1&quot;,&quot;value&quot;:&quot;value1&quot;&#125;&#x27;</span> localhost:18000/v1/transactions/commit<br>id: key1<br><br>❯ curl 127.0.0.1:18000/v1/transactions/key1<br>&#123;<span class="hljs-string">&quot;id&quot;</span>:<span class="hljs-string">&quot;key1&quot;</span>,<span class="hljs-string">&quot;value&quot;</span>:<span class="hljs-string">&quot;value1&quot;</span>&#125;<br></code></pre></div></td></tr></table></figure>
-
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:light-dark(#ffffff, #121212);--shiki-light-bg:#ffffff;--shiki-dark-bg:#121212;color:light-dark(#393a34, #dbd7caee);--shiki-light:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">❯</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> curl</span><span style="color:light-dark(#A65E2B, #C99076);--shiki-light:#A65E2B;--shiki-dark:#C99076"> -X</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> POST</span><span style="color:light-dark(#A65E2B, #C99076);--shiki-light:#A65E2B;--shiki-dark:#C99076"> -d</span><span style="color:light-dark(#B5695977, #C98A7D77);--shiki-light:#B5695977;--shiki-dark:#C98A7D77"> '</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D">{"id":"key1","value":"value1"}</span><span style="color:light-dark(#B5695977, #C98A7D77);--shiki-light:#B5695977;--shiki-dark:#C98A7D77">'</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> localhost:18000/v1/transactions/commit</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">id:</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> key1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">❯</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> curl</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> 127.0.0.1:18000/v1/transactions/key1</span></span>
+<span class="line"><span style="color:light-dark(#999999, #666666);--shiki-light:#999999;--shiki-dark:#666666">{</span><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">"id"</span><span style="color:light-dark(#998418, #B8A965);--shiki-light:#998418;--shiki-dark:#B8A965">:</span><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">"key1"</span><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">,</span><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">"value"</span><span style="color:light-dark(#998418, #B8A965);--shiki-light:#998418;--shiki-dark:#B8A965">:</span><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">"value1"</span><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">}</span></span></code></pre>
 <p>You can also find the related dockerfile in the <code>./docker</code> directory.</p>
-<h4 id="ResilientDB"><a href="#ResilientDB" class="headerlink" title="ResilientDB"></a>ResilientDB</h4><p>The following commands will clone and build ResilientDB,
+<h4 id="ResilientDB">ResilientDB</h4>
+<p>The following commands will clone and build ResilientDB,
 and then starts 4 replicas and 1 client. Each replica instantiates a key-value store.</p>
-<figure class="highlight sh"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs sh">git <span class="hljs-built_in">clone</span> https://github.com/apache/incubator-resilientdb.git resilientdb<br><span class="hljs-built_in">cd</span> resilientdb<br>./INSTALL.sh<br>./service/tools/kv/server_tools/start_kv_service.sh<br></code></pre></div></td></tr></table></figure>
-
-<h4 id="Graph-QL"><a href="#Graph-QL" class="headerlink" title="Graph QL"></a>Graph QL</h4><figure class="highlight sh"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs sh">git <span class="hljs-built_in">clone</span> https://github.com/apache/incubator-resilientdb-graphql.git resilientdb-graphql<br><span class="hljs-built_in">cd</span> resilientdb-graphql<br>sh ./INSTALL.sh<br>pip install -r requirements.txt<br></code></pre></div></td></tr></table></figure>
-
-<h5 id="Running-Crow-service-HTTP-endpoints"><a href="#Running-Crow-service-HTTP-endpoints" class="headerlink" title="Running Crow service (HTTP endpoints)"></a>Running Crow service (HTTP endpoints)</h5><figure class="highlight sh"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs sh">bazel build service/http_server/crow_service_main<br>bazel-bin/service/http_server/crow_service_main service/tools/config/interface/client.config service/http_server/server_config.config<br></code></pre></div></td></tr></table></figure>
-
-
-<h3 id="ResVote-Server"><a href="#ResVote-Server" class="headerlink" title="ResVote Server"></a>ResVote Server</h3><figure class="highlight sh"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs sh"><span class="hljs-built_in">source</span> ./env.sh<br>python app/serve.py<br></code></pre></div></td></tr></table></figure>
-
-<h3 id="ResVote-TUI-Client"><a href="#ResVote-TUI-Client" class="headerlink" title="ResVote TUI Client"></a>ResVote TUI Client</h3><figure class="highlight sh"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs sh"><span class="hljs-built_in">source</span> ./env.sh<br>python app/tui.py<br></code></pre></div></td></tr></table></figure>
-
-<h2 id="Results-amp-Achievements"><a href="#Results-amp-Achievements" class="headerlink" title="Results &amp; Achievements"></a>Results &amp; Achievements</h2><p>The development of <strong>Resilient Vote</strong> has yielded significant progress in both the <strong>Virtual Vote Generator</strong> and <strong>Data Visualizations</strong>, two core features of the system.</p>
-<h3 id="Virtual-Vote-Generator"><a href="#Virtual-Vote-Generator" class="headerlink" title="Virtual Vote Generator"></a>Virtual Vote Generator</h3><p>One of the key innovations of our project is the <strong>Virtual Vote Generator</strong>, developed using the <strong>Hypothesis</strong> library. This tool simulates large-scale election events by automatically generating random voting data. It creates virtual voters, assigns them different identity attributes (such as age, gender, region, race, education level, timestamp etc.), and simulates voting in various election scenarios.</p>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:light-dark(#ffffff, #121212);--shiki-light-bg:#ffffff;--shiki-dark-bg:#121212;color:light-dark(#393a34, #dbd7caee);--shiki-light:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">git</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> clone</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> https://github.com/apache/incubator-resilientdb.git</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> resilientdb</span></span>
+<span class="line"><span style="color:light-dark(#998418, #B8A965);--shiki-light:#998418;--shiki-dark:#B8A965">cd</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> resilientdb</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">./INSTALL.sh</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">./service/tools/kv/server_tools/start_kv_service.sh</span></span></code></pre>
+<h4 id="Graph-QL">Graph QL</h4>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:light-dark(#ffffff, #121212);--shiki-light-bg:#ffffff;--shiki-dark-bg:#121212;color:light-dark(#393a34, #dbd7caee);--shiki-light:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">git</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> clone</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> https://github.com/apache/incubator-resilientdb-graphql.git</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> resilientdb-graphql</span></span>
+<span class="line"><span style="color:light-dark(#998418, #B8A965);--shiki-light:#998418;--shiki-dark:#B8A965">cd</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> resilientdb-graphql</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">sh</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> ./INSTALL.sh</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">pip</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> install</span><span style="color:light-dark(#A65E2B, #C99076);--shiki-light:#A65E2B;--shiki-dark:#C99076"> -r</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> requirements.txt</span></span></code></pre>
+<h5 id="Running-Crow-service-HTTP-endpoints">Running Crow service (HTTP endpoints)</h5>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:light-dark(#ffffff, #121212);--shiki-light-bg:#ffffff;--shiki-dark-bg:#121212;color:light-dark(#393a34, #dbd7caee);--shiki-light:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">bazel</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> build</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> service/http_server/crow_service_main</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">bazel-bin/service/http_server/crow_service_main</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> service/tools/config/interface/client.config</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> service/http_server/server_config.config</span></span></code></pre>
+<h3 id="ResVote-Server">ResVote Server</h3>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:light-dark(#ffffff, #121212);--shiki-light-bg:#ffffff;--shiki-dark-bg:#121212;color:light-dark(#393a34, #dbd7caee);--shiki-light:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:light-dark(#998418, #B8A965);--shiki-light:#998418;--shiki-dark:#B8A965">source</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> ./env.sh</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">python</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> app/serve.py</span></span></code></pre>
+<h3 id="ResVote-TUI-Client">ResVote TUI Client</h3>
+<pre class="astro-code astro-code-themes vitesse-light vitesse-dark" style="background-color:light-dark(#ffffff, #121212);--shiki-light-bg:#ffffff;--shiki-dark-bg:#121212;color:light-dark(#393a34, #dbd7caee);--shiki-light:#393a34;--shiki-dark:#dbd7caee; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:light-dark(#998418, #B8A965);--shiki-light:#998418;--shiki-dark:#B8A965">source</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> ./env.sh</span></span>
+<span class="line"><span style="color:light-dark(#59873A, #80A665);--shiki-light:#59873A;--shiki-dark:#80A665">python</span><span style="color:light-dark(#B56959, #C98A7D);--shiki-light:#B56959;--shiki-dark:#C98A7D"> app/tui.py</span></span></code></pre>
+<h2 id="Results-amp-Achievements">Results &amp; Achievements</h2>
+<p>The development of <strong>Resilient Vote</strong> has yielded significant progress in both the <strong>Virtual Vote Generator</strong> and <strong>Data Visualizations</strong>, two core features of the system.</p>
+<h3 id="Virtual-Vote-Generator">Virtual Vote Generator</h3>
+<p>One of the key innovations of our project is the <strong>Virtual Vote Generator</strong>, developed using the <strong>Hypothesis</strong> library. This tool simulates large-scale election events by automatically generating random voting data. It creates virtual voters, assigns them different identity attributes (such as age, gender, region, race, education level, timestamp etc.), and simulates voting in various election scenarios.</p>
 <p>The <strong>Virtual Vote Generator</strong> serves three main purposes:</p>
 <ol>
-<li><p><strong>Stress Testing</strong>: It helps simulate high volumes of votes to ensure the system can handle large-scale elections without performance degradation.</p>
+<li>
+<p><strong>Stress Testing</strong>: It helps simulate high volumes of votes to ensure the system can handle large-scale elections without performance degradation.</p>
 </li>
-<li><p><strong>System Validation</strong>: The generator validates that the system handles diverse voting scenarios correctly, ensuring data consistency across distributed nodes.</p>
+<li>
+<p><strong>System Validation</strong>: The generator validates that the system handles diverse voting scenarios correctly, ensuring data consistency across distributed nodes.</p>
 </li>
-<li><p><strong>Demographic Analysis</strong>: By generating voters with varied attributes, the system can examine how different demographics might influence election outcomes, thus guiding more informed decision-making.</p>
+<li>
+<p><strong>Demographic Analysis</strong>: By generating voters with varied attributes, the system can examine how different demographics might influence election outcomes, thus guiding more informed decision-making.</p>
 </li>
 </ol>
 <p>This feature is essential for testing the resilience and scalability of the system before it’s deployed in real-world elections.</p>
-<h3 id="Data-Visualizations"><a href="#Data-Visualizations" class="headerlink" title="Data Visualizations"></a>Data Visualizations</h3><p>The system includes a powerful <strong>data visualization</strong> component that provides a clear and interactive view of the election results. The visualizations include a variety of charts and graphs that are automatically updated as votes are cast. Key features of the data visualization component include:</p>
+<h3 id="Data-Visualizations">Data Visualizations</h3>
+<p>The system includes a powerful <strong>data visualization</strong> component that provides a clear and interactive view of the election results. The visualizations include a variety of charts and graphs that are automatically updated as votes are cast. Key features of the data visualization component include:</p>
 <ul>
 <li><strong>Real-Time Election Results</strong>: As votes are cast, the system displays real-time updates in the form of bar charts, pie charts, and line graphs.</li>
 <li><strong>Voter Demographics</strong>: The system visualizes the distribution of votes across different voter demographics, such as age groups, gender, regions, race, education level and other attributes. For each attribute, we make overall visualization based on total voters.</li>
@@ -414,386 +134,99 @@ and then starts 4 replicas and 1 client. Each replica instantiates a key-value s
 <table>
 <thead>
 <tr>
-<th align="center"><img src="/images/ResVote/candidate_distribution.png" srcset="/img/loading.gif" lazyload alt="Candidate Distribution" style="width:150px; height:150px;"></th>
-<th align="center"><img src="/images/ResVote/age_attribute_distribution.png" srcset="/img/loading.gif" lazyload alt="Age Distribution" style="width:150px; height:auto;"></th>
-<th align="center"><img src="/images/ResVote/gender_attribute_distribution.png" srcset="/img/loading.gif" lazyload alt="Gender Distribution" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/candidate_distribution.png" alt="Candidate Distribution" style="width:150px; height:150px;"></th>
+<th style="text-align: center"><img src="/images/ResVote/age_attribute_distribution.png" alt="Age Distribution" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/gender_attribute_distribution.png" alt="Gender Distribution" style="width:150px; height:auto;"></th>
 </tr>
 </thead>
-<tbody><tr>
-<td align="center">Candidate Distribution</td>
-<td align="center">Age Distribution</td>
-<td align="center">Gender Distribution</td>
+<tbody>
+<tr>
+<td style="text-align: center">Candidate Distribution</td>
+<td style="text-align: center">Age Distribution</td>
+<td style="text-align: center">Gender Distribution</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
-<th align="center"><img src="/images/ResVote/region_attribute_distribution.png" srcset="/img/loading.gif" lazyload alt="Region Distribution" style="width:150px; height:auto;"></th>
-<th align="center"><img src="/images/ResVote/race_attribute_distribution.png" srcset="/img/loading.gif" lazyload alt="Race Distribution" style="width:150px; height:auto;"></th>
-<th align="center"><img src="/images/ResVote/education_attribute_distribution.png" srcset="/img/loading.gif" lazyload alt="Education Distribution" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/region_attribute_distribution.png" alt="Region Distribution" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/race_attribute_distribution.png" alt="Race Distribution" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/education_attribute_distribution.png" alt="Education Distribution" style="width:150px; height:auto;"></th>
 </tr>
 </thead>
-<tbody><tr>
-<td align="center">Region Distribution</td>
-<td align="center">Race Distribution</td>
-<td align="center">Education Distribution</td>
+<tbody>
+<tr>
+<td style="text-align: center">Region Distribution</td>
+<td style="text-align: center">Race Distribution</td>
+<td style="text-align: center">Education Distribution</td>
 </tr>
-</tbody></table>
-<p>   And we also make grouped analysis of different candidates for better comparison.</p>
+</tbody>
+</table>
+<p>And we also make grouped analysis of different candidates for better comparison.</p>
 <table>
 <thead>
 <tr>
-<th align="center"><img src="/images/ResVote/age_grouped_bar_chart.png" srcset="/img/loading.gif" lazyload alt="Age Grouped Bar Chart" style="width:150px; height:auto;"></th>
-<th align="center"><img src="/images/ResVote/gender_grouped_bar_chart.png" srcset="/img/loading.gif" lazyload alt="Gender Grouped Bar Chart" style="width:150px; height:auto;"></th>
-<th align="center"><img src="/images/ResVote/region_grouped_bar_chart.png" srcset="/img/loading.gif" lazyload alt="Region Grouped Bar Chart" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/age_grouped_bar_chart.png" alt="Age Grouped Bar Chart" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/gender_grouped_bar_chart.png" alt="Gender Grouped Bar Chart" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/region_grouped_bar_chart.png" alt="Region Grouped Bar Chart" style="width:150px; height:auto;"></th>
 </tr>
 </thead>
-<tbody><tr>
-<td align="center">Age Grouped Bar Chart</td>
-<td align="center">Gender Grouped Bar Chart</td>
-<td align="center">Region Grouped Bar Chart</td>
+<tbody>
+<tr>
+<td style="text-align: center">Age Grouped Bar Chart</td>
+<td style="text-align: center">Gender Grouped Bar Chart</td>
+<td style="text-align: center">Region Grouped Bar Chart</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
 <div style="display: flex; justify-content: center;">
-
 <table>
 <thead>
 <tr>
-<th align="center"><img src="/images/ResVote/race_grouped_bar_chart.png" srcset="/img/loading.gif" lazyload alt="Race Grouped Bar Chart" style="width:150px; height:auto;"></th>
-<th align="center"><img src="/images/ResVote/education_grouped_bar_chart.png" srcset="/img/loading.gif" lazyload alt="Education Grouped Bar Chart" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/race_grouped_bar_chart.png" alt="Race Grouped Bar Chart" style="width:150px; height:auto;"></th>
+<th style="text-align: center"><img src="/images/ResVote/education_grouped_bar_chart.png" alt="Education Grouped Bar Chart" style="width:150px; height:auto;"></th>
 </tr>
 </thead>
-<tbody><tr>
-<td align="center">Race Grouped Bar Chart</td>
-<td align="center">Education Grouped Bar Chart</td>
+<tbody>
+<tr>
+<td style="text-align: center">Race Grouped Bar Chart</td>
+<td style="text-align: center">Education Grouped Bar Chart</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-
-
-
 <ul>
 <li><strong>Trend Analysis</strong>: The visualizations show trends in voting over time, helping administrators understand voter participation patterns.
-<img src="/images/ResVote/time_series.png" srcset="/img/loading.gif" lazyload alt="Time Series Analysis"></li>
+<img src="/images/ResVote/time_series.png" alt="Time Series Analysis"></li>
 </ul>
 <p>These visualizations not only enhance the transparency of the voting process but also make it easier to interpret the results and track the progress of elections.</p>
 <p>By combining these two powerful features—automated voting simulations and real-time, interactive data visualizations—<strong>Resilient Vote</strong> provides a robust platform for conducting scalable, transparent, and efficient elections.</p>
-<h3 id="Feasibility-Analysis"><a href="#Feasibility-Analysis" class="headerlink" title="Feasibility Analysis"></a>Feasibility Analysis</h3><p>While the Virtual Vote Generator was initially designed to produce synthetic data for stress-testing and validation, its underlying structure closely mirrors that of real-world voting data. By leveraging randomized yet controlled attribute assignments—gender, region, age, race, education level—the generator ensures broad coverage of realistic scenarios. This design principle allows the transition from testing scenarios to actual election data to be seamless.</p>
+<h3 id="Feasibility-Analysis">Feasibility Analysis</h3>
+<p>While the Virtual Vote Generator was initially designed to produce synthetic data for stress-testing and validation, its underlying structure closely mirrors that of real-world voting data. By leveraging randomized yet controlled attribute assignments—gender, region, age, race, education level—the generator ensures broad coverage of realistic scenarios. This design principle allows the transition from testing scenarios to actual election data to be seamless.</p>
 <p>In practice, once real votes start coming in, the same code paths and visualization routines used for generated data can be directly applied to genuine voting records. Since the generator’s outputs and real votes share the same data schema, all existing analytic and graphical methods remain valid. The rich set of demographic and temporal charts that clarify patterns in synthetic elections will likewise provide meaningful insights when applied to real voter populations. In other words, the visualizations that help us pinpoint unexpected trends or correlations in randomized testing scenarios are just as effective in highlighting authentic voter behaviors, preferences, and participation patterns.</p>
 <p>By maintaining this consistent data format and analysis approach, <strong>Resilient Vote</strong> ensures that lessons learned from simulation inform actual voting events. As a result, insights gained during development translate into actionable understanding and enhanced transparency once real ballots are being cast.</p>
-<h2 id="Future-Plans"><a href="#Future-Plans" class="headerlink" title="Future Plans"></a>Future Plans</h2><p>As we continue to develop <strong>Resilient Vote</strong>, there are several key areas we plan to improve and enhance:</p>
-<h3 id="1-UI-Enhancement-and-Front-End-amp-Back-End-Integration-Upgrade"><a href="#1-UI-Enhancement-and-Front-End-amp-Back-End-Integration-Upgrade" class="headerlink" title="1. UI Enhancement and Front-End &amp; Back-End Integration Upgrade"></a>1. UI Enhancement and Front-End &amp; Back-End Integration Upgrade</h3><p>Our primary focus for future development is to <strong>enhance the user interface</strong> with more user-friendly operating logic and <strong>strengthen the integration between the front-end and back-end</strong>. While the current system is functional, we aim to improve the overall user experience by ensuring a seamless flow of data between the front-end and back-end, making the platform more responsive and efficient.</p>
-<h3 id="2-Real-Time-Visualization-of-Vote-Trends"><a href="#2-Real-Time-Visualization-of-Vote-Trends" class="headerlink" title="2. Real-Time Visualization of Vote Trends"></a>2. Real-Time Visualization of Vote Trends</h3><p>We will take the <strong>data visualization</strong> features a step further by incorporating <strong>real-time vote trends</strong> during elections. This will allow voters and administrators to track the election results dynamically, providing insights into voter participation and trends as the voting progresses.</p>
-<h3 id="3-Enhanced-User-Registration-Security"><a href="#3-Enhanced-User-Registration-Security" class="headerlink" title="3. Enhanced User Registration Security"></a>3. Enhanced User Registration Security</h3><p>We will implement more robust security measures like Multi-factor authentication (MFA) to protect user identities and prevent unauthorized access. In addition, we plan to achieve advanced encryption methods to protect personal information and prevent data breaches.</p>
-<h2 id="About-Team"><a href="#About-Team" class="headerlink" title="About Team"></a>About Team</h2><p><strong>ECS 265 Distributed Database Systems Fall 2024</strong><br>Professor <a target="_blank" rel="noopener" href="https://expolab.org/">Mohammad Sadoghi</a>
-TA <a target="_blank" rel="noopener" href="https://dakaikang.github.io/">Daikai Kang</a></p>
-<h3 id="Team-Members"><a href="#Team-Members" class="headerlink" title="Team Members:"></a>Team Members:</h3><ul>
+<h2 id="Future-Plans">Future Plans</h2>
+<p>As we continue to develop <strong>Resilient Vote</strong>, there are several key areas we plan to improve and enhance:</p>
+<h3 id="1-UI-Enhancement-and-Front-End-amp-Back-End-Integration-Upgrade">1. UI Enhancement and Front-End &amp; Back-End Integration Upgrade</h3>
+<p>Our primary focus for future development is to <strong>enhance the user interface</strong> with more user-friendly operating logic and <strong>strengthen the integration between the front-end and back-end</strong>. While the current system is functional, we aim to improve the overall user experience by ensuring a seamless flow of data between the front-end and back-end, making the platform more responsive and efficient.</p>
+<h3 id="2-Real-Time-Visualization-of-Vote-Trends">2. Real-Time Visualization of Vote Trends</h3>
+<p>We will take the <strong>data visualization</strong> features a step further by incorporating <strong>real-time vote trends</strong> during elections. This will allow voters and administrators to track the election results dynamically, providing insights into voter participation and trends as the voting progresses.</p>
+<h3 id="3-Enhanced-User-Registration-Security">3. Enhanced User Registration Security</h3>
+<p>We will implement more robust security measures like Multi-factor authentication (MFA) to protect user identities and prevent unauthorized access. In addition, we plan to achieve advanced encryption methods to protect personal information and prevent data breaches.</p>
+<h2 id="About-Team">About Team</h2>
+<p><strong>ECS 265 Distributed Database Systems Fall 2024</strong><br>
+Professor <a href="https://expolab.org/">Mohammad Sadoghi</a>
+TA <a href="https://dakaikang.github.io/">Daikai Kang</a></p>
+<h3 id="Team-Members">Team Members:</h3>
+<ul>
 <li>Tyler Culp</li>
 <li>Jason Eissayou</li>
 <li>Simon Draeger</li>
-<li><a target="_blank" rel="noopener" href="https://yfhe.net/about/">Yifeng He</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/jicheng-jeremy-wang-0a07b833b/">Jicheng Wang</a></li>
+<li><a href="https://yfhe.net/about/">Yifeng He</a></li>
+<li><a href="https://www.linkedin.com/in/jicheng-jeremy-wang-0a07b833b/">Jicheng Wang</a></li>
 <li>Boqi Zhao</li>
 </ul>
-<p>University of California, Davis<br>Davis, CA</p>
-
-            </div>
-            <hr>
-            <div>
-              <div class="post-metas mb-3">
-                
-                  <div class="post-meta mr-3">
-                    <i class="iconfont icon-category"></i>
-                    
-                      <a class="hover-with-bg" href="/categories/Science/">Science</a>
-                    
-                  </div>
-                
-                
-                  <div class="post-meta">
-                    <i class="iconfont icon-tags"></i>
-                    
-                      <a class="hover-with-bg" href="/tags/Computer-Science/">Computer Science</a>
-                    
-                      <a class="hover-with-bg" href="/tags/Distributed-Systems/">Distributed Systems</a>
-                    
-                      <a class="hover-with-bg" href="/tags/Database/">Database</a>
-                    
-                      <a class="hover-with-bg" href="/tags/Security/">Security</a>
-                    
-                      <a class="hover-with-bg" href="/tags/ResilientDB/">ResilientDB</a>
-                    
-                  </div>
-                
-              </div>
-              
-                <p class="note note-warning">
-                  
-                    All blog follow <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener noopener">CC BY-SA 4.0 licenses</a>, please cite the creator when reprinting.
-                  
-                </p>
-              
-              
-                <div class="post-prevnext">
-                  <article class="post-prev col-6">
-                    
-                    
-                      <a href="/2026/02/24/tfbench-philosophy-of-llm-reasoning/">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">The Reasoning Gap</span>
-                        <span class="visible-mobile">Previous</span>
-                      </a>
-                    
-                  </article>
-                  <article class="post-next col-6">
-                    
-                    
-                      <a href="/2023/08/20/py-iterator/">
-                        <span class="hidden-mobile">Be Careful Using Python Iterator</span>
-                        <span class="visible-mobile">Next</span>
-                        <i class="iconfont icon-arrowright"></i>
-                      </a>
-                    
-                  </article>
-                </div>
-              
-            </div>
-
-            
-              <!-- Comments -->
-              <article class="comments" id="comments" lazyload>
-                
-                  
-                
-                
-  <script type="text/javascript">
-    Fluid.utils.loadComments('#comments', function() {
-      var light = 'github-light';
-      var dark = 'photon-dark';
-      var schema = document.documentElement.getAttribute('data-user-color-scheme');
-      if (schema === 'dark') {
-        schema = dark;
-      } else {
-        schema = light;
-      }
-      window.UtterancesThemeLight = light;
-      window.UtterancesThemeDark = dark;
-      var s = document.createElement('script');
-      s.setAttribute('src', 'https://utteranc.es/client.js');
-      s.setAttribute('repo', 'EYH0602/blog');
-      s.setAttribute('issue-term', 'pathname');
-      
-      s.setAttribute('label', 'utterances');
-      
-      s.setAttribute('theme', schema);
-      s.setAttribute('crossorigin', 'anonymous');
-      document.getElementById('comments').appendChild(s);
-    })
-  </script>
-  <noscript>Please enable JavaScript to view the comments</noscript>
-
-
-              </article>
-            
-          </article>
-        </div>
-      </div>
-    </div>
-    
-      <div class="d-none d-lg-block col-lg-2 toc-container" id="toc-ctn">
-        <div id="toc">
-  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;TOC</p>
-  <div class="toc-body" id="toc-body"></div>
-</div>
-
-      </div>
-    
-  </div>
-</div>
-
-<!-- Custom -->
-
-
-    
-
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v"
-                 for="local-search-input">keyword</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
-</div>
-    
-
-    
-  </main>
-
-  <footer class="text-center mt-5 py-3">
-  <div class="footer-content">
-     <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
-  </div>
-  
-
-  
-
-  
-</footer>
-
-
-  <!-- SCRIPTS -->
-  
-  <script  src="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":true,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" ></script>
-<script  src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-<!-- Plugins -->
-
-
-  <script  src="/js/local-search.js" ></script>
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-  
-
-
-
-  
-    <script  src="https://cdn.jsdelivr.net/npm/tocbot@4.12.0/dist/tocbot.min.js" ></script>
-  
-  
-    <script  src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js" ></script>
-  
-  
-    <script  src="https://cdn.jsdelivr.net/npm/anchor-js@4.3.0/anchor.min.js" ></script>
-  
-  
-    <script defer src="https://cdn.jsdelivr.net/npm/clipboard@2.0.6/dist/clipboard.min.js" ></script>
-  
-
-
-
-  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
-
-
-
-
-  <script  src="https://cdn.jsdelivr.net/npm/typed.js@2.0.11/lib/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var title = document.getElementById('subtitle').title;
-      
-      typing(title)
-      
-    })(window, document);
-  </script>
-
-
-
-
-
-  
-
-  
-    <!-- MathJax -->
-    <script>
-      MathJax = {
-        tex: {
-          inlineMath: [['$', '$'], ['\\(', '\\)']]
-        },
-        loader: {
-          
-        },
-        options: {
-          renderActions: {
-            findScript: [10, doc => {
-              document.querySelectorAll('script[type^="math/tex"]').forEach(node => {
-                const display = !!node.type.match(/; *mode=display/);
-                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display);
-                const text = document.createTextNode('');
-                node.parentNode.replaceChild(text, node);
-                math.start = { node: text, delim: '', n: 0 };
-                math.end = { node: text, delim: '', n: 0 };
-                doc.math.push(math);
-              });
-            }, '', false],
-            insertedScript: [200, () => {
-              document.querySelectorAll('mjx-container').forEach(node => {
-                let target = node.parentNode;
-                if (target.nodeName.toLowerCase() === 'li') {
-                  target.parentNode.classList.add('has-jax');
-                }
-              });
-            }, '', false]
-          }
-        }
-      };
-    </script>
-
-    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.1.2/es5/tex-svg.js" ></script>
-
-  
-
-
-
-
-
-  <script  src="https://cdn.jsdelivr.net/npm/mermaid@8.8.3/dist/mermaid.min.js" ></script>
-  <script>
-    if (window.mermaid) {
-      mermaid.initialize({"theme":"default"});
-    }
-  </script>
-
-
-
-
-
-
-
-<!-- 主题的启动项 保持在最底部 -->
-<script  src="/js/boot.js" ></script>
-
-
-</body>
-</html>
+<p>University of California, Davis<br>
+Davis, CA</p>
+ </article> </main><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DxWkjcNm.js"></script> </body> </html>

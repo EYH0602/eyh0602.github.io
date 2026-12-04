@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime.D92rtA59.js";var t=e();function n({label:e,options:n,value:r,onChange:i}){return(0,t.jsx)(`div`,{className:`filters`,role:`group`,"aria-label":e,children:[`All`,...n].map(e=>(0,t.jsx)(`button`,{type:`button`,"aria-pressed":e===r,onClick:()=>i(e),children:e},e))})}export{n as t};
