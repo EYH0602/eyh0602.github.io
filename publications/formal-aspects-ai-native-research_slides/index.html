@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On the Formal Aspects of AI-Native Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f0e8;
+      --paper-shadow: #ece4d7;
+      --ink: #231f33;
+      --muted: #6d667e;
+      --clay: #c2763a;
+      --plum: #6b5898;
+      --peach: #f6cfa6;
+      --sans: 'Inter', system-ui, sans-serif;
+      --serif: 'EB Garamond', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #1b1826; color: var(--ink); font-family: var(--sans); overflow: hidden; }
+    #viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+    #deck, .slide { width: 1280px; height: 720px; }
+    #deck { position: absolute; }
+    .slide {
+      position: relative;
+      overflow: hidden;
+      padding: 50px 78px;
+      background: linear-gradient(160deg, var(--paper), var(--paper-shadow));
+    }
+    .slide[hidden] { display: none; }
+    .dark { background: #403253 url(bg_lavender.jpg) center / cover; color: #fff; }
+    .cover-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .cover-brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; }
+    .cover-brand img { height: 38px; }
+    .cover-brand i { font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .cover-badge { margin-top: 2px; padding: 7px 16px; border-radius: 20px; background: var(--plum); color: #fff; font: 700 12px var(--mono); letter-spacing: .18em; }
+    .cover h1 { position: absolute; top: 205px; left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; text-align: center; font-size: 58px; line-height: 1.1; letter-spacing: -.02em; }
+    .cover em, .slide h2 em { font-family: var(--serif); font-weight: 400; font-size: 1.1em; letter-spacing: 0; }
+    .cover em { color: var(--clay); }
+    .cover-credit { position: absolute; left: 80px; top: 470px; }
+    .cover-credit p { margin: 0; }
+    .cover-name { font-size: 32px; font-weight: 700; }
+    .cover-credit .cover-affiliation { margin-top: 4px; color: var(--muted); font: italic 20px var(--serif); }
+    .cover-credit .cover-event { margin-top: 14px; color: var(--muted); font: 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .cover-event a { color: inherit; text-underline-offset: .2em; }
+    .eyebrow { display: flex; align-items: center; gap: 14px; color: var(--muted); font: 500 13px var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 30px; height: 1.5px; background: currentColor; }
+    .slide h2 { margin: 14px 0 0; font-size: 39px; line-height: 1.12; letter-spacing: -.015em; }
+    .slide h2 em { color: var(--clay); }
+    .ara-lede { margin: 14px 0 20px; color: var(--muted); font: italic 26px var(--serif); }
+    .ara-diagram { display: block; width: 100%; }
+    .ara-band { fill: var(--layer); fill-opacity: .08; }
+    .ara-layer-name { fill: var(--layer); font: 700 18px var(--mono); }
+    .ara-layer-sub { fill: var(--muted); font: 12px var(--mono); }
+    .ara-logic { --layer: var(--plum); }
+    .ara-src { --layer: #3d7a5a; }
+    .ara-trace { --layer: #99571f; }
+    .ara-evidence { --layer: #46659e; }
+    .ara-node rect { fill: #fffdf9; stroke: var(--layer); stroke-width: 1.5; }
+    .ara-node text { fill: var(--ink); font: 700 17px var(--sans); }
+    .ara-node .ara-file { fill: var(--muted); font: 13px var(--mono); }
+    .ara-context rect { stroke-opacity: .35; }
+    .ara-context text { fill: var(--muted); }
+    .ara-edge { fill: none; stroke: var(--layer); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .ara-edge-label { fill: var(--layer); font: italic 19px var(--serif); }
+    .ara-takeaway { margin: 14px 0 0; text-align: center; font: italic 27px var(--serif); }
+    .ara-takeaway code { font: 500 .78em var(--mono); font-style: normal; }
+    .talk { --section: var(--plum); }
+    .talk[data-part="test"] { --section: #8c4b22; }
+    .talk[data-part="support"] { --section: #51407d; }
+    .talk[data-part="together"] { --section: #356657; }
+    .talk .eyebrow { color: var(--section); }
+    .talk h2 { max-width: 1100px; font-size: 48px; }
+    .talk .lead { font: 30px/1.23 var(--serif); margin: 18px 0 24px; }
+    .talk.hook h2 { margin-top: 130px; font-size: 64px; text-wrap: balance; }
+    .talk .hook-reveal { max-width: 1100px; margin: 32px 0 0; color: var(--section); font: 700 68px/1.12 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
+    .talk .hook-transition { margin: 36px 0 0; font: 600 38px/1.2 var(--sans); }
+    .talk .statement { font: 55px/1.12 var(--serif); max-width: 1030px; margin: 68px 0 28px; }
+    .talk .statement strong, .semantic-map h2 strong { color: var(--section); font-weight: 400; }
+    .talk.semantic-map h2 { max-width: none; text-align: center; font-size: 48px; font-weight: 400; line-height: 1.25; }
+    .one-sentence[data-stage="0"]:not([hidden]) h2 { animation: sentence-fade .7s ease .2s both, sentence-steps 3.6s .2s both; }
+    @keyframes sentence-fade {
+      from { opacity: 0; filter: blur(8px); }
+      to { opacity: 1; filter: none; }
+    }
+    /* Three sizes, each reached with the old .8s overshoot step and held for .6s. */
+    @keyframes sentence-steps {
+      0% { transform: scale(.4); animation-timing-function: cubic-bezier(.34,1.4,.64,1); }
+      22% { transform: scale(.55); animation-timing-function: linear; }
+      39% { transform: scale(.55); animation-timing-function: cubic-bezier(.34,1.4,.64,1); }
+      61% { transform: scale(.78); animation-timing-function: linear; }
+      78% { transform: scale(.78); animation-timing-function: cubic-bezier(.34,1.4,.64,1); }
+      100% { transform: none; }
+    }
+    .talk.semantic-map:not([hidden]) { display: flex; flex-direction: column; }
+    .semantic-map .map { position: relative; margin: auto 0; text-align: center; }
+    .semantic-map h2 { margin: 0; }
+    .map-block { position: absolute; left: 0; right: 0; }
+    .map-block.above { bottom: calc(100% + 70px); }
+    .map-block.below { top: calc(100% + 70px); }
+    .semantic-map h2 strong { position: relative; }
+    .map-arrow { position: absolute; left: calc(50% - 15px); width: 30px; height: 52px; color: var(--section); }
+    .map-arrow.up { bottom: calc(100% + 4px); }
+    .map-arrow.down { top: calc(100% + 4px); }
+    .map-arrow svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+    .map-arrow.down svg { transform: rotate(180deg); }
+    .map-label { margin: 0 0 10px; color: var(--section); font-size: 23px; font-weight: 600; }
+    .map-block pre { display: inline-block; margin: 0; text-align: left; font: 18px/1.55 var(--mono); }
+    .map-block pre b { color: var(--muted); font-weight: 400; }
+    .talk .copy { max-width: 1000px; font-size: 25px; line-height: 1.42; }
+    .talk .fine { color: var(--muted); font-size: 19px; line-height: 1.4; }
+    .talk .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px; margin: 34px 0 24px; }
+    .talk .columns > div { border-top: 3px solid var(--section); padding: 16px 20px 2px; background: #fff9f1; }
+    .talk h3 { margin: 0 0 9px; font-size: 24px; }
+    .talk .columns p { margin: 0 0 16px; font-size: 22px; line-height: 1.4; }
+    .talk[data-part]:not(.semantic-map):not([hidden]), .talk.thesis:not([hidden]) { display: flex; flex-direction: column; padding-bottom: 72px; }
+    .talk[data-part]:not(.semantic-map) > h2 + :not(.lead), .talk[data-part]:not(.semantic-map) > h2 + .lead + *, .thesis-pair { margin-top: auto; }
+    .talk[data-part]:not(.semantic-map)::after, .talk.thesis::after { content: ''; margin-top: auto; }
+    .thesis .lead { margin-bottom: 0; }
+    .thesis-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .thesis-card { --tone: #8c4b22; border-top: 4px solid var(--tone); padding: 20px 26px 22px; background: #fff9f1; }
+    .thesis-card.support { --tone: #51407d; }
+    .thesis-tool { margin: 0; color: var(--tone); font: 700 13px var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+    .thesis-question { margin: 12px 0 2px; font: italic 31px/1.2 var(--serif); }
+    .thesis-rep { margin: 0 0 16px; font-size: 36px; font-weight: 700; letter-spacing: -.01em; }
+    .thesis-rep span { color: var(--tone); }
+    .thesis-card dl { display: grid; grid-template-columns: 150px 1fr; gap: 10px 0; margin: 0; padding-top: 14px; border-top: 1px solid #ddd2c4; font-size: 20px; line-height: 1.3; }
+    .thesis-card dt { padding-top: 4px; color: var(--muted); font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .thesis-card dd { margin: 0; }
+    .thesis-card dd code { display: inline-block; margin: 0 3px 4px 0; padding: 1px 7px; border: 1px solid var(--tone); border-radius: 4px; color: var(--tone); font-size: 16px; }
+    .thesis-boundary { margin: 26px 0 0; color: var(--muted); text-align: center; font: italic 25px var(--serif); }
+    .card-code { margin: 0; padding: 18px 22px; border-top: 3px solid var(--section); background: #fff9f1; font: 17px/1.6 var(--mono); white-space: pre; }
+    .card-code .c { color: var(--muted); }
+    .card-code .ok { color: #356657; font-weight: 700; }
+    .card-code .bad { color: #b03a2e; font-weight: 700; }
+    .card-code.term { border-top-color: #231f33; background: #231f33; color: #f5f0e8; }
+    .card-code.term .c { color: #a79fb8; }
+    .card-code.term .ok { color: #8fd1a8; }
+    .card-code.term .bad { color: #f19a8c; }
+    .code-label { margin: 0 0 8px; color: var(--section); font: 700 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .oracle { display: grid; grid-template-columns: 150px 1fr 1fr; font-size: 22px; line-height: 1.32; }
+    .oracle > div { padding: 15px 20px; border-bottom: 1px solid #c9bfce; }
+    .oracle .head { border-bottom: 2px solid var(--section); color: var(--section); font: 700 14px/1.35 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
+    .oracle .row { padding-left: 0; padding-top: 19px; color: var(--muted); font: 500 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .oracle .shared { grid-column: 2 / 4; text-align: center; color: var(--muted); font-style: italic; font-family: var(--serif); font-size: 25px; }
+    .oracle .strong { background: #fff9f1; }
+    .oracle strong { color: var(--section); }
+    .pbt { display: grid; grid-template-columns: 1.08fr 1fr; gap: 36px; align-items: start; margin-bottom: 20px; }
+    .pbt table { margin: 0; }
+    .skeletons { display: grid; grid-template-columns: 230px 1fr; font-size: 19px; }
+    .skeletons > * { margin: 0; padding: 13px 0; border-bottom: 1px solid #c9bfce; }
+    .skeletons dt { padding-right: 18px; font-weight: 700; line-height: 1.3; }
+    .skeletons dt small { display: block; margin-top: 4px; color: var(--muted); font: italic 18px var(--serif); }
+    .skeletons dd { font: 17px/1.75 var(--mono); }
+    .skeletons dd b { display: inline-block; width: 118px; color: var(--muted); font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .slot { padding: 1px 5px; border-radius: 4px; }
+    .slot.a { background: rgb(53 102 87 / .14); color: #2c5a4c; }
+    .slot.b { background: rgb(140 75 34 / .13); color: #7a4019; }
+    .slot.c { background: rgb(81 64 125 / .13); color: #463670; }
+    .run { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start; margin-bottom: 20px; }
+    .witness-line { display: block; width: 100%; margin: 18px 0 6px; }
+    .witness-line .axis { stroke: var(--ink); stroke-width: 1.5; }
+    .witness-line .tick text, .witness-line .label { fill: var(--muted); font: 15px var(--mono); }
+    .witness-line .tick line { stroke: var(--muted); }
+    .witness-line .band { fill: #356657; fill-opacity: .18; stroke: #356657; }
+    .witness-line .band-label { fill: #2c5a4c; font: 600 16px var(--sans); }
+    .witness-line .hit { fill: #b03a2e; }
+    .witness-line .hit-label { fill: #b03a2e; font: 600 16px var(--sans); }
+    .witness-line .ci { fill: #c2763a; fill-opacity: .6; }
+    .witness-line .ci-dot { fill: #8c4b22; }
+    .witness-line .ci-label { fill: #8c4b22; font: 600 16px var(--sans); }
+    .gen-flow { display: grid; grid-template-columns: 1.2fr 46px 1fr 46px .8fr; align-items: center; margin-bottom: 24px; }
+    .gen-flow .arrow { color: var(--section); font-size: 30px; text-align: center; }
+    .gen-stack { display: grid; gap: 16px; }
+    .gen-card { padding: 14px 18px; border-left: 4px solid var(--section); background: #fff9f1; font-size: 19px; line-height: 1.32; }
+    .gen-card h3 { margin-bottom: 4px; font-size: 21px; }
+    .gen-card.core { border: 2px solid var(--section); border-left-width: 2px; text-align: center; }
+    .gen-card.core p { margin: 6px 0 0; color: var(--muted); font: 15px var(--mono); }
+    .gen-card.fresh { border-left-style: dashed; }
+    .families { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .families div { padding: 14px 16px; border-top: 3px solid var(--section); background: #fff9f1; font-size: 18px; line-height: 1.3; }
+    .families strong { display: block; margin-bottom: 6px; color: var(--section); font-size: 19px; }
+    .families .admit { display: inline-block; margin-top: 8px; color: var(--muted); font: italic 17px var(--serif); }
+    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .tiles div { padding: 18px 18px 16px; border-top: 3px solid var(--section); background: #fff9f1; }
+    .tiles strong { display: block; color: var(--section); font-size: 46px; letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .tiles p { margin: 10px 0 0; font-size: 19px; line-height: 1.3; }
+    .tiles .fine { margin-top: 10px; font-size: 16px; }
+    .lessons { display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; counter-reset: lesson; }
+    .lessons li { display: grid; grid-template-columns: 64px 1fr; counter-increment: lesson; }
+    .lessons li::before { content: counter(lesson); color: var(--section); font: 700 46px/1 var(--mono); }
+    .lessons strong { display: block; font: 44px/1.12 var(--serif); }
+    .lessons span { display: block; max-width: 980px; margin-top: 10px; color: var(--muted); font-size: 22px; line-height: 1.38; }
+    .debate { display: grid; grid-template-columns: 1fr 112px 1fr 112px 1fr; align-items: stretch; margin-bottom: 26px; }
+    .debate .node { padding: 16px 18px 18px; border-top: 3px solid var(--section); background: #fff9f1; font-size: 21px; line-height: 1.3; }
+    .debate .node small, .positions small { display: block; margin-bottom: 8px; color: var(--muted); font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .debate-arrow { align-self: center; color: #b03a2e; text-align: center; font: 13px var(--mono); letter-spacing: .06em; }
+    .debate-arrow span { display: block; font-size: 30px; line-height: 1; }
+    .debate .state { margin-top: 14px; font: 700 15px var(--mono); letter-spacing: .04em; }
+    .state .in { color: #356657; }
+    .state .out { color: #b03a2e; }
+    .debate [data-show] { display: none; }
+    .slide:not([data-stage]) .debate [data-show~="2"], .slide[data-stage="0"] .debate [data-show~="0"], .slide[data-stage="1"] .debate [data-show~="1"], .slide[data-stage="2"] .debate [data-show~="2"] { display: inline; }
+    .positions { display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr; row-gap: 6px; margin-bottom: 24px; font-size: 19px; line-height: 1.3; }
+    .positions .obj { padding: 12px 16px; border: 1.5px dashed #b03a2e; color: #8f2f25; }
+    .positions .obj small { color: #b03a2e; }
+    .positions .down { color: #b03a2e; text-align: center; font: 13px var(--mono); }
+    .positions .part { padding: 14px 16px; border-top: 3px solid var(--section); background: #fff9f1; }
+    .positions .part h3 { margin-bottom: 4px; font-size: 21px; }
+    .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .tiles.two > div { padding: 20px 24px 20px; }
+    .tiles.two strong { font-size: 60px; }
+    .tiles.two p { font-size: 23px; }
+    .tiles.two .fine { font-size: 19px; }
+    .positions .flow { align-self: center; color: var(--section); text-align: center; font-size: 28px; }
+    .positions .ask { display: block; margin-top: 8px; color: var(--muted); font: italic 18px var(--serif); }
+    .st { display: inline-block; padding: 2px 9px; border-radius: 4px; font: 600 15px var(--mono); }
+    .st.j { background: rgb(53 102 87 / .14); color: #2c5a4c; }
+    .st.d { background: rgb(176 58 46 / .12); color: #9c3328; }
+    .st.g { background: rgb(109 102 126 / .14); color: var(--muted); }
+    .st.c { background: rgb(194 118 58 / .16); color: #8c4b22; }
+    .st.t { background: rgb(140 75 34 / .13); color: #7a4019; }
+    .st.l { background: rgb(81 64 125 / .13); color: #463670; }
+    .card-code.small { padding: 14px 18px; font-size: 14px; line-height: 1.5; }
+    .slide.program .code-label { margin-bottom: 5px; }
+    .slide.program .lead { margin-top: 8px; }
+    .slide.program .run { margin-bottom: 12px; }
+    .found { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 16px; }
+    .found div { padding: 16px 18px; border-top: 3px solid var(--section); background: #fff9f1; }
+    .found strong { display: block; color: var(--section); font-size: 40px; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .found p { margin: 8px 0 0; font-size: 19px; line-height: 1.3; }
+    .tally { display: grid; gap: 0; margin: 0; font-size: 21px; line-height: 1.32; }
+    .tally div { display: grid; grid-template-columns: 200px 1fr; padding: 8px 0; border-top: 1px solid #c9bfce; }
+    .tally b { color: var(--section); font-size: 24px; font-variant-numeric: tabular-nums; }
+    .qr-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .qr-card { display: grid; grid-template-columns: 124px 1fr; gap: 14px; align-items: center; padding: 12px 14px; background: #fff; border-top: 3px solid var(--section); }
+    .qr-card img { display: block; width: 124px; height: 124px; }
+    .qr-card p { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; }
+    .qr-card small { display: block; margin-top: 8px; color: var(--muted); font-size: 17px; line-height: 1.35; }
+    .qr-card small code { font-size: 16px; }
+    .slide.qr .steps { margin: 22px 0 14px; gap: 10px; }
+    .slide.qr .lead { margin: 14px 0 0; }
+    .slide.qr > p.fine { margin-bottom: 18px; }
+    .talk table { width: 100%; border-collapse: collapse; margin: 25px 0 14px; font-size: 21px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .talk th, .talk td { padding: 11px 16px 11px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #c9bfce; }
+    .talk thead th { color: var(--section); font: 700 14px/1.35 var(--mono); text-transform: uppercase; letter-spacing: .075em; border-bottom: 2px solid var(--section); }
+    .talk .compact th, .talk .compact td { padding-block: 8px; }
+    .talk .boundary { color: var(--section); }
+    .talk .sequence { list-style: none; display: flex; align-items: stretch; gap: 31px; padding: 0; margin: 44px 0 29px; }
+    .talk .sequence li { flex: 1; min-width: 0; position: relative; background: #fff9f1; border-top: 3px solid var(--section); padding: 16px; font-size: 20px; line-height: 1.3; }
+    .talk .sequence li:not(:last-child)::after { content: '→'; position: absolute; right: -26px; top: 17px; color: var(--section); }
+    .talk .sequence strong { display: block; margin-bottom: 8px; }
+    .talk .steps { display: grid; gap: 16px; margin: 32px 0 20px; padding-left: 32px; max-width: 1040px; font-size: 25px; line-height: 1.35; }
+    .talk .steps li { padding-left: 8px; }
+    .talk .steps li::marker { color: var(--section); font-family: var(--mono); }
+    .talk code { font-family: var(--mono); font-size: .88em; }
+    .talk .citation { position: absolute; left: 78px; bottom: 26px; max-width: 870px; color: var(--muted); font: 13px/1.2 var(--mono); }
+    .talk a { color: var(--section); text-underline-offset: .19em; }
+    .talk .references { font-size: 22px; line-height: 1.42; padding-left: 26px; }
+    .talk .references li + li { margin-top: 12px; }
+    .cover .deck-controls { position: absolute; left: 80px; bottom: 26px; color: var(--muted); font: 12px var(--mono); }
+    .foot { position: absolute; right: 78px; bottom: 26px; color: var(--muted); font: 12px var(--mono); letter-spacing: .2em; }
+    .dark .foot { color: rgb(255 255 255 / .8); }
+    .slide [data-step] { transition: opacity .6s cubic-bezier(.22,.68,.28,1), transform .6s cubic-bezier(.22,.68,.28,1); }
+    .slide [data-step][aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+    #progress { position: fixed; inset: auto 0 0; height: 4px; background: rgb(255 255 255 / .08); }
+    #progress span { display: block; width: 50%; height: 100%; background: var(--clay); transition: width .3s; }
+    #notes { position: fixed; inset: auto 0 0; margin: 0; max-height: 38vh; overflow: auto; padding: 16px 26px 22px; background: rgb(20 17 30 / .95); color: #eee; font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
+    #overview { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; background: #15121f; }
+    #overview[open] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); align-content: start; gap: 18px; }
+    .thumbnail { position: relative; overflow: hidden; border-radius: 6px; }
+    .thumbnail::before { content: ''; display: block; padding-top: 56.25%; }
+    .thumbnail:hover, .thumbnail:focus-within { outline: 2px solid var(--clay); }
+    .thumbnail .slide { position: absolute; inset: 0; transform-origin: top left; }
+    .thumbnail button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .thumbnail-label { position: absolute; inset: auto auto 6px 8px; padding: 2px 6px; border-radius: 4px; background: rgb(0 0 0 / .72); color: #fff; font: 700 12px var(--mono); }
+    @media (prefers-reduced-motion: reduce) {
+      .slide [data-step], #progress span { transition: none; }
+      .one-sentence[data-stage]:not([hidden]) h2 { animation: none; }
+    }
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      body { overflow: visible; print-color-adjust: exact; }
+      #viewport, #deck { position: static; display: block; height: auto; transform: none !important; }
+      .slide[hidden] { display: block; }
+      .slide:not(:last-child) { break-after: page; }
+      .slide [data-step][aria-hidden="true"] { opacity: 1; transform: none; }
+      .debate [data-show] { display: none !important; }
+      .debate [data-show~="2"] { display: inline !important; }
+      .one-sentence[data-stage] h2 { animation: none !important; }
+      #progress, #notes, #overview { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="viewport" aria-label="Slides">
+    <div id="deck">
+      <section class="slide cover" data-label="Title" aria-label="Title slide">
+        <header class="cover-header">
+          <div class="cover-brand"><img src="brace-a_mark_t.png" alt=""><span>ARA <i>Lab</i></span></div>
+          <span class="cover-badge">VALIDATING AI</span>
+        </header>
+        <h1>On the Formal Aspects of <em>AI-Native Research</em></h1>
+        <div class="cover-credit">
+          <p class="cover-name">Yifeng He</p>
+          <p class="cover-affiliation">UC Davis</p>
+          <p class="cover-event"><a href="https://ai-native-academia.github.io/">AI-Native Academia</a> · NeurIPS 2026 · December 12, 2026</p>
+        </div>
+        <div class="deck-controls">← / → navigate · O overview · N speaker notes · F fullscreen</div>
+        <template class="notes">[0:00–0:20 · 20s]
+- Yifeng He (UC Davis). Two papers: ARATest (w/ Jiachen Liu, Hao Chen) & Lara (w/ Jiachen Liu).
+- 10-min version: one core idea + one worked example per paper.
+→ Straight to hook.</template>
+        <footer class="foot"></footer>
+      </section>
+
+      <section class="slide talk hook" data-label="Coding agents can do research" aria-label="Coding agents can do research" hidden>
+        <h2>Coding agents can do research.</h2>
+        <p class="hook-reveal" data-step="1">But remember, they are also really good at coding.</p>
+        <p class="hook-transition" data-step="2"><span aria-hidden="true">→ </span>So have them write their research in a form a program can check.</p>
+        <template class="notes">[0:20–0:55 · 35s]
+- Pause on line 1: agents already write prose like "our method beats the baseline" — neither reviewers nor the next agent can mechanically check it.
+- [click 1] "But remember, they are also really good at coding."
+- [click 2] "So have them write their research in a form a program can check."
+→ Next: quick prelim on the format (ARA).</template>
+        <footer class="foot"></footer>
+      </section>
+
+      <!-- Duplicate this section to add slides. Use .eyebrow and h2 for the header,
+           data-step="1", "2", … for progressive reveals, and a <template class="notes">
+           for speaker notes. data-steps="N" on a section adds steps without reveals;
+           the player sets data-stage on the shown slide for CSS keyed to the current
+           step. The player fills the footer on each slide. -->
+      <section class="slide" data-label="What is ARA?" aria-label="What is ARA?" hidden>
+        <div class="eyebrow">Prelim · What is ARA?</div>
+        <h2>The <em>Agent-Native Research Artifact</em></h2>
+        <p class="ara-lede">A research format that links claims to the code, decisions, and evidence behind them.</p>
+        <!-- Adapted from ara-hub/data/new-deck/parts/05-sol-ara.html. -->
+        <svg class="ara-diagram" viewBox="0 0 1124 400" role="group" aria-label="How an ARA connects a claim to an experiment, its source, its results, and the decisions behind it">
+          <g class="ara-logic">
+            <rect class="ara-band" width="1124" height="88" rx="12"/>
+            <text class="ara-layer-name" x="22" y="42">/logic</text>
+            <text class="ara-layer-sub" x="22" y="64">claims, tests</text>
+          </g>
+          <g class="ara-src">
+            <rect class="ara-band" y="104" width="1124" height="88" rx="12"/>
+            <text class="ara-layer-name" x="22" y="146">/src</text>
+            <text class="ara-layer-sub" x="22" y="168">code, settings</text>
+          </g>
+          <g class="ara-trace">
+            <rect class="ara-band" y="208" width="1124" height="88" rx="12"/>
+            <text class="ara-layer-name" x="22" y="250">/trace</text>
+            <text class="ara-layer-sub" x="22" y="272">decisions, dead ends</text>
+          </g>
+          <g class="ara-evidence">
+            <rect class="ara-band" y="312" width="1124" height="88" rx="12"/>
+            <text class="ara-layer-name" x="22" y="354">/evidence</text>
+            <text class="ara-layer-sub" x="22" y="376">measured results</text>
+          </g>
+
+          <g class="ara-node ara-logic">
+            <rect x="164" y="16" width="228" height="56" rx="8"/>
+            <text x="180" y="39">Method beats baseline</text>
+            <text class="ara-file" x="180" y="59">claims.md</text>
+          </g>
+
+          <g>
+            <g class="ara-logic" aria-hidden="true">
+              <path class="ara-edge" d="M392 44H478m-6-5 6 5-6 5"/>
+              <text class="ara-edge-label" x="435" y="34" text-anchor="middle">tested by</text>
+            </g>
+            <g class="ara-src" aria-hidden="true">
+              <path class="ara-edge" d="M580 72V118m-5-6 5 6 5-6"/>
+              <text class="ara-edge-label" x="593" y="101">runs</text>
+            </g>
+            <g class="ara-evidence" aria-hidden="true">
+              <path class="ara-edge" d="M680 44H736Q748 44 748 56V344Q748 356 736 356H682m6-5-6 5 6 5"/>
+              <text class="ara-edge-label" x="760" y="343">produces</text>
+            </g>
+            <g class="ara-node ara-logic">
+              <rect x="480" y="16" width="200" height="56" rx="8"/>
+              <text x="496" y="39">Baseline comparison</text>
+              <text class="ara-file" x="496" y="59">experiments.md</text>
+            </g>
+            <g class="ara-node ara-src">
+              <rect x="480" y="120" width="200" height="56" rx="8"/>
+              <text x="496" y="143">Code and settings</text>
+              <text class="ara-file" x="496" y="163">model.py · train.yaml</text>
+            </g>
+            <g class="ara-node ara-evidence">
+              <rect x="480" y="328" width="200" height="56" rx="8"/>
+              <text x="496" y="351">Measured results</text>
+              <text class="ara-file" x="496" y="371">results.csv</text>
+            </g>
+            <g class="ara-node ara-logic ara-context">
+              <rect x="832" y="16" width="244" height="56" rx="8"/>
+              <text x="848" y="39">Prior work</text>
+              <text class="ara-file" x="848" y="59">related_work.md</text>
+            </g>
+            <g class="ara-node ara-src ara-context">
+              <rect x="832" y="120" width="244" height="56" rx="8"/>
+              <text x="848" y="143">Run environment</text>
+              <text class="ara-file" x="848" y="163">environment.md</text>
+            </g>
+          </g>
+
+          <g class="ara-trace">
+            <g aria-hidden="true">
+              <path class="ara-edge" d="M580 176V222m-5-6 5 6 5-6"/>
+              <path class="ara-edge" stroke-dasharray="5 5" d="M480 252H442"/>
+              <path class="ara-edge" d="M448 247l-6 5 6 5"/>
+              <text class="ara-edge-label" x="593" y="204">why these settings?</text>
+            </g>
+            <g class="ara-node">
+              <rect x="184" y="224" width="256" height="56" rx="8"/>
+              <text x="200" y="247">Tune only the new method</text>
+              <text class="ara-file" x="200" y="267">Discarded alternative</text>
+            </g>
+            <g class="ara-node">
+              <rect x="480" y="224" width="230" height="56" rx="8"/>
+              <text x="496" y="247">Match training budgets</text>
+              <text class="ara-file" x="496" y="267">exploration_tree.yaml</text>
+            </g>
+          </g>
+        </svg>
+        <p class="ara-takeaway">ARATest checks claims against <code>/evidence</code>; Lara checks arguments against <code>/trace</code>.</p>
+        <template class="notes">[0:55–1:30 · 35s · KEEP BRIEF]
+- Starting point, not today's focus: ARA splits work into /logic (claims), /src (code), /trace (decisions & dead ends), /evidence (results).
+- Today's question: how to check an ARA automatically?
+→ Roadmap: ARATest checks claims ↔ /evidence; Lara checks arguments ↔ /trace. Start with ARATest.</template>
+        <footer class="foot"></footer>
+      </section>
+
+      <section class="slide talk one-sentence semantic-map" data-part="test" data-label="ARATest in one sentence" aria-label="ARATest in one sentence" hidden>
+        <div class="eyebrow">ARATest in one sentence</div>
+        <div class="map">
+          <div class="map-block above" data-step="1">
+            <p class="map-label">Commits to · a claim backed by evidence</p>
+            <pre><b>claim   </b> LCA beats Top-1 at predicting accuracy on four shifted datasets
+<b>evidence</b> Table 1: Pearson r between each score and accuracy, across models
+<b>terms   </b> LCA: how far a model’s mistakes stray in the class tree
+         Top-1: the model’s ordinary ImageNet accuracy</pre>
+          </div>
+          <h2>Turn what a claim <strong>commits to<span class="map-arrow up" data-step="1"><svg viewBox="0 0 30 52" aria-hidden="true"><path d="M15 0 30 22H21V52H9V22H0Z"/></svg></span></strong><br>into <strong>properties<span class="map-arrow down" data-step="2"><svg viewBox="0 0 30 52" aria-hidden="true"><path d="M15 0 30 22H21V52H9V22H0Z"/></svg></span></strong> a program can check.</h2>
+          <div class="map-block below" data-step="2">
+            <p class="map-label">Properties · executable rules the numbers must satisfy</p>
+            <pre><b>scope</b> ImageNet-S, ImageNet-R, ImageNet-A, ObjectNet
+<b>rule </b> r(LCA) &gt; r(Top-1) on every dataset in scope</pre>
+          </div>
+        </div>
+        <template class="notes">[1:30–2:50 · 1m20s · speak over zoom]
+- Headline: turn what a claim commits to into properties a program can check.
+- [click 1] Commits to: LCA-on-the-line — LCA (mistake distance in class tree) beats Top-1 at predicting accuracy on 4 shifted datasets (Table 1, Pearson r).
+- [click 2] Properties: fixed scope (4 datasets) + rule r(LCA) > r(Top-1). Keep only what a checker can decide; abstract the rest away.
+→ Next: what that spec & command look like.</template>
+        <div class="citation"><a href="https://arxiv.org/html/2610.30495v1#S1">ARATest §1</a> · <a href="https://arxiv.org/html/2610.30495v1#S1.T1">Table 1</a> · <a href="https://arxiv.org/html/2610.30495v1#S3.SS1">§3.1–3.2</a></div>
+        <footer class="foot"></footer>
+      </section>
+
+      <section class="slide talk" data-part="test" data-label="One spec, one command" aria-label="One spec, one command" hidden>
+        <div class="eyebrow">ARATest · Using it</div>
+        <h2>One spec, one command</h2>
+        <div class="run">
+          <div>
+            <p class="code-label">aratest/spec.yaml</p>
+<pre class="card-code">- claim_id: C01
+  properties:
+    - kind: comparative
+      metric: PEA       <span class="c"># Pearson r</span>
+      over: dataset
+      subject: {predictor: LCA}
+      reference: {predictor: Top1}
+      comparator: gt    <span class="c"># greater than</span>
+      in_scope: [ImgN-S, ImgN-R,
+                 ImgN-A, ObjNet]
+      widen: [ImgN-v2]  <span class="c"># outside scope</span></pre>
+          </div>
+          <div>
+            <p class="code-label">Terminal</p>
+<pre class="card-code term"><span class="c">$</span> aratest test lca-on-the-line \
+    --claim C01
+C01: <span class="ok">holds</span>
+  comparative@1: <span class="ok">holds</span>
+  refinement: documented_boundary</pre>
+          </div>
+        </div>
+        <p class="fine">An LLM drafts the spec from the claim; a person checks that it says what the claim says. ARATest reads the numbers from the table cells the spec names, in the LCA paper’s ARA (<code>lca-on-the-line</code>). On ImageNet-v2, which the claim does not name, Top-1 wins; ARATest reports a <code>documented_boundary</code>, not a failure.</p>
+        <template class="notes">[2:50–4:05 · 1m15s]
+- Left: LLM drafts spec.yaml from prose; human verifies it matches the claim.
+- Right: `aratest test` reads table cells directly → `holds`.
+- Highlight `widen: [ImgN-v2]`: Top-1 wins there (0.980 vs 0.582), reported as `documented_boundary`, not a failure.
+- CI exit codes: 0 holds, 1 violated, 4 inconclusive.
+→ Next: same check on a published paper where it fails.</template>
+        <div class="citation"><a href="https://arxiv.org/html/2610.30495v1#S4.SS1">ARATest §4.1–4.2, Figs. 6–7 (shortened, comments added)</a></div>
+        <footer class="foot"></footer>
+      </section>
+
+      <section class="slide talk" data-part="test" data-label="APT's table contradicts its prose" aria-label="APT's table contradicts its prose" hidden>
+        <div class="eyebrow">ARATest · What it caught</div>
+        <h2>APT’s table contradicts its prose</h2>
+        <p class="lead">The same kind of check, run on a published paper (APT, ICML 2024).</p>
+<pre class="card-code"><span class="c">claim   </span> APT trains <b>8.4×</b> faster than LoRA+Prune on RoBERTa
+<span class="c">property</span> round(t(LoRA+Prune) / t(APT), 1) = 8.4
+<span class="c">table   </span> 5,128.3 / 592.1  →  [8.660, 8.662]       <span class="bad">violated</span></pre>
+        <svg class="witness-line" viewBox="0 0 1124 92" role="img" aria-label="The allowed band 8.35 to 8.45 and the computed ratio near 8.66 do not overlap">
+          <rect class="band" x="185.5" y="22" width="219" height="40" rx="3"/>
+          <text class="band-label" x="295" y="14" text-anchor="middle">“8.4” allows [8.35, 8.45]</text>
+          <line class="axis" x1="76" y1="62" x2="1048" y2="62"/>
+          <g class="tick"><line x1="76" y1="56" x2="76" y2="68"/><text x="76" y="88" text-anchor="middle">8.3</text></g>
+          <g class="tick"><line x1="295" y1="56" x2="295" y2="68"/><text x="295" y="88" text-anchor="middle">8.4</text></g>
+          <g class="tick"><line x1="514" y1="56" x2="514" y2="68"/><text x="514" y="88" text-anchor="middle">8.5</text></g>
+          <g class="tick"><line x1="733" y1="56" x2="733" y2="68"/><text x="733" y="88" text-anchor="middle">8.6</text></g>
+          <g class="tick"><line x1="952" y1="56" x2="952" y2="68"/><text x="952" y="88" text-anchor="middle">8.7</text></g>
+          <rect class="hit" x="863" y="22" width="5" height="40"/>
+          <text class="hit-label" x="866" y="14" text-anchor="middle">table gives 8.66</text>
+        </svg>
+        <p class="fine">Printed to one decimal, 5,128.3 and 592.1 can only give a ratio between 8.660 and 8.662. The authors confirmed the error.</p>
+        <template class="notes">[4:05–5:25 · 1m20s]
+- APT (ICML 2024): prose claims 8.4× faster → allows [8.35, 8.45] (green).
+- Table prints 5,128.3 / 592.1 → [8.660, 8.662] (red), disjoint → `violated` + replayable witness. Authors confirmed (stale preprint number).
+- Scale cue: 33 ARAs, 243 claims (54 checkable) → 8 violations, 2 author-confirmed published-paper errors (other: centroid-proximity 3.14/0.97 vs 2.44/0.91).
+→ PIVOT: That's when numbers fail. What if ARATest says `holds` — should we believe the headline?</template>
+        <div class="citation"><a href="https://arxiv.org/html/2610.30495v1#S4.SS3">ARATest §4.3, Fig. 8</a> · <a href="https://arxiv.org/html/2610.30495v1#S5.SS2">§5.2</a> · <a href="https://proceedings.mlr.press/v235/zhao24g.html">APT, ICML 2024</a></div>
+        <footer class="foot"></footer>
+      </section>
+
+      <section class="slide talk one-sentence semantic-map" data-part="support" data-label="Lara in one sentence" aria-label="Lara in one sentence" hidden>
+        <div class="eyebrow">Lara in one sentence · when the numbers do hold</div>
+        <div class="map">
+          <div class="map-block above" data-step="1">
+            <p class="map-label">Why we believe it · evidence plus an explicit assumption</p>
+            <pre><b>claim     </b> M improves accuracy on D
+<b>evidence  </b> controlled experiment shows a positive effect (e1)
+<b>assumption</b> the result generalizes outside the test split (e6)</pre>
+          </div>
+          <h2>Turn <strong>why we believe<span class="map-arrow up" data-step="1"><svg viewBox="0 0 30 52" aria-hidden="true"><path d="M15 0 30 22H21V52H9V22H0Z"/></svg></span></strong> a claim<br>into <strong>arguments<span class="map-arrow down" data-step="2"><svg viewBox="0 0 30 52" aria-hidden="true"><path d="M15 0 30 22H21V52H9V22H0Z"/></svg></span></strong> a program can check.</h2>
+          <div class="map-block below" data-step="2">
+            <p class="map-label">Arguments · rechecked against /trace objections</p>
+            <pre><b>objection </b> /trace dead end: effect vanished under shift (e4)
+<b>status    </b> exp_3 positive effect   justified
+           M improves accuracy     defeated</pre>
+          </div>
+        </div>
+        <template class="notes">[5:25–6:50 · 1m25s · speak over zoom]
+- Bridge: Even when ARATest says `holds`, numbers alone don't settle why we believe the headline. Lara brings /trace into the check.
+- [click 1] Why we believe it: claim (M improves accuracy on D) backed by controlled exp e1 + explicit generalization assumption e6.
+- [click 2] Arguments: /trace dead end e4 (effect vanished under shift) objects → exp_3 stays `justified`, headline becomes `defeated`.
+- Core principle: scientific support is defeasible — checking a step ≠ accepting the claim.
+→ Next: this exact argument as a Lara program.</template>
+        <div class="citation"><a href="https://arxiv.org/html/2609.25421v1#S1">Lara §1</a> · <a href="https://arxiv.org/html/2609.25421v1#S2.SS2">§2.2</a></div>
+        <footer class="foot"></footer>
+      </section>
+
+      <section class="slide talk program" data-part="support" data-label="An argument, written as a program" aria-label="An argument, written as a program" hidden>
+        <div class="eyebrow">Lara · Using it</div>
+        <h2>An argument, written as a program</h2>
+        <p class="lead">The same argument in <code>example.lara</code>: real program text, real checker output.</p>
+        <div class="run">
+          <div>
+            <p class="code-label">example.lara</p>
+<pre class="card-code small">claim c1
+  formal = improves(M, accuracy, D)
+leaf e1 : reports(exp_3, effect(M, accuracy, D, positive))
+leaf e4 : distribution_shift(M, accuracy, D)
+<span class="c"># run 2 adds:</span>
+leaf e6 : generalizes(M, accuracy, D)
+arg a1 : supports(c1) by controlled_experiment from [e1]
+  <span class="ok">discharge external_validity with e6</span>
+arg d1 : challenges(external_validity(a1)) by leaf(e4)
+<span class="bad">undercut d1 a1.rule</span></pre>
+          </div>
+          <div>
+            <p class="code-label">Checker output</p>
+<pre class="card-code small term"><span class="c">$</span> lara check run1/example.lara
+improves(M, accuracy, D)  <span class="c">gap</span>
+
+<span class="c">$</span> lara check run2/example.lara
+improves(M, accuracy, D)  <span class="bad">defeated</span></pre>
+          </div>
+        </div>
+        <p class="fine">Run 1 leaves <code>external_validity</code> open: <code>gap</code> (missing support, distinct from being refuted). Run 2 supplies <code>e6</code>, then the <code>/trace</code> dead end <code>e4</code> undercuts the inference rule: <code>defeated</code>. The checker is deterministic, with its semantic guarantees mechanized in Lean 4.</p>
+        <template class="notes">[6:50–8:20 · 1m30s]
+- Same M, D, e1, e4, e6 from previous slide. 4 statuses: justified, defeated, contested, gap.
+- Run 1: omits `external_validity` → `gap` (unanswered obligation, NOT refuted).
+- Run 2: green line discharges `external_validity` with e6; red line `undercut`s a1.rule using /trace dead end e4 → `defeated`.
+- Punchline: explicit & deterministic (unlike vague LLM "limited generalization"); semantic guarantees mechanized in Lean 4.
+→ Wrap up.</template>
+        <div class="citation"><a href="https://arxiv.org/html/2609.25421v1#S2.SS2">Lara §2.2, Figs. 2–3 (shortened, output reformatted)</a></div>
+        <footer class="foot"></footer>
+      </section>
+
+      <section class="slide talk qr" data-part="together" data-label="Write the check with the claim" aria-label="Write the check with the claim" hidden>
+        <div class="eyebrow">Takeaway</div>
+        <h2>Write the check when you write the claim</h2>
+        <p class="lead">For the next agent-written paper, which review decision would you make replayable first?</p>
+        <ol class="steps">
+          <li>Authors, or their agents, ship each claim’s property, so every reviewer—or next agent—reruns the same test.</li>
+          <li>Reviews and rebuttals become objections and responses a checker can replay, so the area chair sees which objection moved which claim.</li>
+        </ol>
+        <div class="qr-cards">
+          <div class="qr-card">
+            <img src="qr_aratest.svg" alt="QR code linking to the ARATest preprint, arXiv 2610.30495" width="124" height="124">
+            <p>From Prose to Properties: Testing Research Claims with ARATest for Agent-Native Science<small>Yifeng He, Jiachen Liu, Hao Chen<br>arXiv:2610.30495 · <a href="https://github.com/ARA-Labs/aratest">code</a></small></p>
+          </div>
+          <div class="qr-card">
+            <img src="qr_lara.svg" alt="QR code linking to the Lara preprint, arXiv 2609.25421" width="124" height="124">
+            <p>Beyond Natural Language: An Agent-Native Language for Autonomous Science<small>Yifeng He, Jiachen Liu<br>arXiv:2609.25421 · <a href="https://github.com/ARA-Labs/Lara">code</a></small></p>
+          </div>
+        </div>
+        <template class="notes">[8:20–9:30 · 1m10s · 30s buffer]
+- Core habit: write the check when you write the claim — for both human reviewers and the next research agent.
+- 1) Ship each claim's property so everyone reruns the same test.
+- 2) Make reviews/rebuttals replayable objections so an AC sees which objection moved which claim.
+- Close on the question + point to QR codes (ARATest & Lara preprints + code).</template>
+        <footer class="foot"></footer>
+      </section>
+    </div>
+  </main>
+  <div id="progress" aria-hidden="true"><span></span></div>
+  <aside id="notes" aria-label="Speaker notes" hidden></aside>
+  <dialog id="overview" aria-label="Slide overview"></dialog>
+
+  <script>
+    const viewport = document.querySelector('#viewport');
+    const deck = document.querySelector('#deck');
+    const progress = document.querySelector('#progress span');
+    const notes = document.querySelector('#notes');
+    const overview = document.querySelector('#overview');
+    const slides = Array.from(deck.children);
+    const reveals = slides.map(slide => Array.from(slide.querySelectorAll('[data-step]')));
+    const steps = reveals.map((items, i) => Math.max(Number(slides[i].dataset.steps) || 0, ...items.map(item => Number(item.dataset.step))));
+    const thumbnails = [];
+    let current = 0;
+    let step = 0;
+
+    slides.forEach((slide, i) => {
+      slide.querySelector('.foot').textContent = `${String(i + 1).padStart(2, '0')} / ${slides.length}`;
+      const preview = slide.cloneNode(true);
+      preview.hidden = false;
+      preview.inert = true;
+      preview.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.className = 'thumbnail-label';
+      label.textContent = `${i + 1} · ${slide.dataset.label || 'Slide'}`;
+      const thumbnail = document.createElement('div');
+      thumbnail.className = 'thumbnail';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.append(label);
+      thumbnail.append(preview, button);
+      button.addEventListener('click', () => {
+        overview.close();
+        show(i);
+      });
+      overview.append(thumbnail);
+      thumbnails.push({ thumbnail, preview, button });
+    });
+
+    function fit() {
+      deck.style.transform = `scale(${Math.min(viewport.clientWidth / deck.offsetWidth, viewport.clientHeight / deck.offsetHeight)})`;
+      if (overview.open) {
+        thumbnails.forEach(({ thumbnail, preview }) => {
+          preview.style.transform = `scale(${thumbnail.clientWidth / deck.offsetWidth})`;
+        });
+      }
+    }
+
+    function show(index, nextStep = 0) {
+      slides[current].hidden = true;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      step = Math.max(0, Math.min(steps[current], nextStep));
+      const slide = slides[current];
+      slide.hidden = false;
+      slide.dataset.stage = step;
+      reveals[current].forEach(item => {
+        const hidden = Number(item.dataset.step) > step;
+        item.setAttribute('aria-hidden', String(hidden));
+        item.inert = hidden;
+      });
+      progress.style.width = `${(current + 1) / slides.length * 100}%`;
+      const text = slide.querySelector('template.notes')?.content.textContent.trim();
+      notes.textContent = [`${current + 1} / ${slides.length}`, text].filter(Boolean).join('\n');
+      const hash = `#${current + 1}`;
+      if (location.hash !== hash) history.replaceState(null, '', hash);
+    }
+
+    function next() {
+      if (step < steps[current]) show(current, step + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+
+    function previous() {
+      if (step > 0) show(current, step - 1);
+      else if (current > 0) show(current - 1, steps[current - 1]);
+    }
+
+    function openSlideLink() {
+      const index = Number.parseInt(location.hash.slice(1), 10) || 1;
+      const requestedStep = Number.parseInt(new URLSearchParams(location.search).get('step'), 10) || 0;
+      show(index - 1, requestedStep);
+    }
+
+    addEventListener('resize', fit);
+    addEventListener('hashchange', openSlideLink);
+    addEventListener('keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === 'o') {
+        if (overview.open) overview.close();
+        else {
+          overview.showModal();
+          fit();
+          thumbnails[current].button.focus();
+        }
+        return;
+      }
+      if (overview.open || event.target.closest('a, button, input, textarea, select, [contenteditable]')) return;
+      if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
+        next();
+      } else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(event.key)) {
+        event.preventDefault();
+        previous();
+      } else if (event.key === 'Home') show(0);
+      else if (event.key === 'End') show(slides.length - 1, steps.at(-1));
+      else if (event.key === 'n') notes.hidden = !notes.hidden;
+      else if (event.key === 'f' && document.fullscreenEnabled) {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen();
+      }
+    });
+    viewport.addEventListener('click', event => {
+      if (event.target.closest('a, button, input, textarea, select, [contenteditable]')) return;
+      if (event.clientX < viewport.clientWidth / 4) previous();
+      else next();
+    });
+    openSlideLink();
+    fit();
+  </script>
+</body>
+</html>
