@@ -67,6 +67,12 @@
     .ara-context text { fill: var(--muted); }
     .ara-edge { fill: none; stroke: var(--layer); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     .ara-edge-label { fill: var(--layer); font: italic 19px var(--serif); }
+    .ara-focus { --focus: var(--plum); }
+    .ara-focus.test { --focus: #8c4b22; }
+    .ara-focus.support { --focus: #51407d; }
+    .ara-focus-box { fill: none; stroke: var(--focus); stroke-width: 2.5; }
+    .ara-focus-pill rect { fill: var(--focus); }
+    .ara-focus-pill text { fill: #fff; font: 700 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; text-anchor: middle; dominant-baseline: central; }
     .ara-takeaway { margin: 14px 0 0; text-align: center; font: italic 27px var(--serif); }
     .ara-takeaway code { font: 500 .78em var(--mono); font-style: normal; }
     .talk { --section: var(--plum); }
@@ -117,9 +123,16 @@
     .talk .columns > div { border-top: 3px solid var(--section); padding: 16px 20px 2px; background: #fff9f1; }
     .talk h3 { margin: 0 0 9px; font-size: 24px; }
     .talk .columns p { margin: 0 0 16px; font-size: 22px; line-height: 1.4; }
-    .talk[data-part]:not(.semantic-map):not([hidden]), .talk.thesis:not([hidden]) { display: flex; flex-direction: column; padding-bottom: 72px; }
-    .talk[data-part]:not(.semantic-map) > h2 + :not(.lead), .talk[data-part]:not(.semantic-map) > h2 + .lead + *, .thesis-pair { margin-top: auto; }
-    .talk[data-part]:not(.semantic-map)::after, .talk.thesis::after { content: ''; margin-top: auto; }
+    .talk[data-part]:not(.semantic-map):not(.banner):not([hidden]), .talk.thesis:not([hidden]) { display: flex; flex-direction: column; padding-bottom: 72px; }
+    .talk[data-part]:not(.semantic-map):not(.banner) > h2 + :not(.lead), .talk[data-part]:not(.semantic-map):not(.banner) > h2 + .lead + *, .thesis-pair { margin-top: auto; }
+    .talk[data-part]:not(.semantic-map):not(.banner)::after, .talk.thesis::after { content: ''; margin-top: auto; }
+    .talk.banner:not([hidden]) { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .talk.banner .eyebrow { justify-content: center; }
+    .talk.banner .eyebrow::after { content: ''; width: 30px; height: 1.5px; background: currentColor; }
+    .talk.banner h2 { max-width: 980px; margin: 28px 0 0; font-size: 66px; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+    .talk.banner h2 span { color: var(--section); }
+    .talk.banner .banner-sub { margin: 28px 0 0; max-width: 820px; color: var(--muted); font: italic 28px/1.35 var(--serif); }
+    .talk.banner .banner-sub code { font: 500 .78em var(--mono); font-style: normal; }
     .thesis .lead { margin-bottom: 0; }
     .thesis-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
     .thesis-card { --tone: #8c4b22; border-top: 4px solid var(--tone); padding: 20px 26px 22px; background: #fff9f1; }
@@ -321,11 +334,11 @@
       <section class="slide talk hook" data-label="Coding agents can do research" aria-label="Coding agents can do research" hidden>
         <h2>Coding agents can do research.</h2>
         <p class="hook-reveal" data-step="1">But remember, they are also really good at coding.</p>
-        <p class="hook-transition" data-step="2"><span aria-hidden="true">→ </span>So have them write their research in a form a program can check.</p>
+        <p class="hook-transition" data-step="2"><span aria-hidden="true">→ </span>So have them write their research as a program that can be checked.</p>
         <template class="notes">[0:20–0:55 · 35s]
 - Pause on line 1: agents already write prose like "our method beats the baseline" — neither reviewers nor the next agent can mechanically check it.
 - [click 1] "But remember, they are also really good at coding."
-- [click 2] "So have them write their research in a form a program can check."
+- [click 2] "So have them write their research as a program that can be checked."
 → Next: quick prelim on the format (ARA).</template>
         <footer class="foot"></footer>
       </section>
@@ -424,6 +437,21 @@
               <rect x="480" y="224" width="230" height="56" rx="8"/>
               <text x="496" y="247">Match training budgets</text>
               <text class="ara-file" x="496" y="267">exploration_tree.yaml</text>
+            </g>
+          </g>
+
+          <g class="ara-focus support">
+            <rect class="ara-focus-box" x="1.5" y="209.5" width="1121" height="85" rx="12"/>
+            <g class="ara-focus-pill">
+              <rect x="888" y="236" width="216" height="32" rx="16"/>
+              <text x="996" y="252">Lara · Part 2</text>
+            </g>
+          </g>
+          <g class="ara-focus test">
+            <rect class="ara-focus-box" x="1.5" y="313.5" width="1121" height="85" rx="12"/>
+            <g class="ara-focus-pill">
+              <rect x="888" y="340" width="216" height="32" rx="16"/>
+              <text x="996" y="356">ARATest · Part 1</text>
             </g>
           </g>
         </svg>
@@ -528,6 +556,16 @@ C01: <span class="ok">holds</span>
         <footer class="foot"></footer>
       </section>
 
+      <section class="slide talk banner" data-part="test" data-label="Property-based testing on research artifacts" aria-label="Property-based testing on research artifacts" hidden>
+        <div class="eyebrow">ARATest</div>
+        <h2><span>Property-based testing</span><br>on research artifacts</h2>
+        <p class="banner-sub">Claims as executable properties, checked against <code>/evidence</code>.</p>
+        <template class="notes">[5:25–5:35 · 10s · pause &amp; pivot]
+- In one phrase: ARATest is property-based testing on research artifacts.
+→ Pivot to Lara: what if the numbers hold, but the argument doesn't?</template>
+        <footer class="foot"></footer>
+      </section>
+
       <section class="slide talk one-sentence semantic-map" data-part="support" data-label="Lara in one sentence" aria-label="Lara in one sentence" hidden>
         <div class="eyebrow">Lara in one sentence · when the numbers do hold</div>
         <div class="map">
@@ -590,6 +628,16 @@ improves(M, accuracy, D)  <span class="bad">defeated</span></pre>
 - Punchline: explicit & deterministic (unlike vague LLM "limited generalization"); semantic guarantees mechanized in Lean 4.
 → Wrap up.</template>
         <div class="citation"><a href="https://arxiv.org/html/2609.25421v1#S2.SS2">Lara §2.2, Figs. 2–3 (shortened, output reformatted)</a></div>
+        <footer class="foot"></footer>
+      </section>
+
+      <section class="slide talk banner" data-part="support" data-label="Formal verification on research arguments" aria-label="Formal verification on research arguments" hidden>
+        <div class="eyebrow">Lara</div>
+        <h2><span>Formal verification</span><br>on research arguments</h2>
+        <p class="banner-sub">Defeasible arguments checked against <code>/trace</code>, with Lean 4–mechanized semantics.</p>
+        <template class="notes">[8:20–8:30 · 10s · pause &amp; wrap]
+- In one phrase: Lara is formal verification on research arguments.
+→ Final takeaway slide.</template>
         <footer class="foot"></footer>
       </section>
 
